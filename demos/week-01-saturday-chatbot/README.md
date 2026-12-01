@@ -93,6 +93,7 @@ python3.11 -m venv .venv
 | [08 · LLM 옵션](examples/ex08_langchain_options.py) | `python -m examples.ex08_langchain_options` | `temperature`, `top_p`, `top_k`, 추론 강도(`reasoning`·`effort`), `max_tokens`가 API 요청에 어떤 값으로 들어가는지 출력합니다. 모델별로 받지 않는 옵션도 알려 줍니다. |
 | [09 · 대화 메모리](examples/ex09_memory.py) | `python -m examples.ex09_memory` | 일상 대화와 코딩 대화 중 지금 답변에 함께 보낼 이전 대화를 고릅니다. |
 | [10 · LangGraph 분기](examples/ex10_routing.py) | `python -m examples.ex10_routing` | 모드를 직접 골랐을 때와 질문 유형을 판별한 뒤에 각각 어떤 답변 노드로 가는지 보여 줍니다. |
+| [11 · Streamlit 화면 배치](examples/ex11_streamlit_layout.py) | `python -m streamlit run examples/ex11_streamlit_layout.py` | LLM 없이 헤더, 사이드바, 섹션, 카드, 탭, 버튼, 입력창, 모달, 토스트, 푸터를 배치한 화면입니다. 교안의 화면 용어가 어떤 함수인지 확인합니다. |
 
 [app.py](app.py)는 위 기능을 채팅 화면에 연결합니다. **자유 질문**이 들어오면 실제 분류 모델을 호출합니다. `python -m unittest`를 실행하면 분기 횟수와 함께 보내는 최근 대화의 범위를 확인할 수 있습니다. A/B 입력이 제대로 전달되는지도 확인할 수 있습니다.
 
