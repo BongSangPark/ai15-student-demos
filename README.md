@@ -8,4 +8,4 @@
 git clone https://github.com/DevYeop/ai15-student-demos.git
 ```
 
-VS Code에서 내려받은 `ai15-student-demos` 안의 `demos/week-01-saturday-chatbot` 폴더를 엽니다. 설치와 실행 방법은 [실습 폴더의 README](demos/week-01-saturday-chatbot/README.md)에 있습니다. 설치가 막히면 같은 폴더에서 Claude Code를 열고 `/setup-chatbot-env`를 실행합니다.
+VS Code에서 내려받은 `ai15-student-demos` 안의 `demos/week-01-saturday-chatbot` 폴더를 엽니다. 설치와 실행 방법은 [실습 폴더의 README](demos/week-01-saturday-chatbot/README.md)에 있습니다. 설치가 막히면 Claude Code에서 `/setup-chatbot-env`를 실행합니다. 저장소 맨 위 폴더와 실습 폴더 어느 쪽에서 열어도 됩니다.
