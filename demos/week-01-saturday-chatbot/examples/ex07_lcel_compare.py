@@ -30,9 +30,9 @@ if __name__ == '__main__':
     result_with_lcel = answer_with_lcel(*arguments)
     result_with_steps = answer_with_steps(*arguments)
 
-    print('[LCEL 사용: langchain_pipeline]')
+    print('[LCEL 사용: ex06_langchain_pipeline]')
     print(LCEL_CODE)
-    print('\n[LCEL 없이 한 단계씩: langchain_steps]')
+    print('\n[LCEL 없이 한 단계씩: ex05_langchain_steps]')
     print(STEPS_CODE)
     print('\n[같은 입력의 결과]')
     print(result_with_steps)
