@@ -1,4 +1,6 @@
 """LCEL(`|`)로 템플릿과 모델을 이어 답을 받는 예제입니다. API 키 없이 실행됩니다."""
+
+# 
 from langchain_core.messages import AIMessage
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.runnables import RunnableLambda

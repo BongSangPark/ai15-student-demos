@@ -1,5 +1,5 @@
-
-"""ex01과 같은 질문을 LangChain으로 보냅니다. 두 파일을 나란히 보면 차이가 보입니다."""
+"""ex01과 같은 질문을 LangChain으로 보냅니다. 두 파일을 나란히 보면 차이가 보입니다.
+"""
 import os
 
 from dotenv import load_dotenv
