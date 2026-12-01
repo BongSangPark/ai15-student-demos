@@ -83,15 +83,16 @@ python3.11 -m venv .venv
 
 | 파일 | 실행 명령 | 어디를 보면 되나요? |
 |---|---|---|
-| [LLM API 호출](examples/llm_call.py) | `python -m examples.llm_call openai` 또는 `python -m examples.llm_call claude` | 각 회사의 SDK에 지시와 질문을 보내고 답을 받습니다. 선택한 API의 키가 필요합니다. |
-| [가장 짧은 OpenAI 호출](examples/hello_llm.py) | `python -m examples.hello_llm` | 코드에 모델과 질문을 적고 답을 콘솔에 출력합니다. **키를 넣은 파일은 GitHub에 올리지 마세요.** |
-| [LangChain](examples/langchain_pipeline.py) | `python -m examples.langchain_pipeline` | LCEL(`\|`로 단계를 잇는 LangChain 문법)로 `prompt \| model`처럼 템플릿과 모델을 연결합니다. 예제 모델이 실제로 전달할 메시지를 보여줍니다. |
-| [LangChain (`\|` 없이)](examples/langchain_steps.py) | `python -m examples.langchain_steps` | `\|` 없이 템플릿 → 모델 → 답 순서로 한 단계씩 호출합니다. LangChain 행과 결과가 같습니다. |
-| [LLM 옵션](examples/langchain_options.py) | `python -m examples.langchain_options` | `temperature`, `top_p`, `top_k`, 추론 강도(`reasoning`·`effort`), `max_tokens`를 모델마다 어떤 이름으로 넣는지 봅니다. 그 설정이 API 요청에 어떤 값으로 들어가는지 출력합니다. 모델별로 받지 않는 옵션도 알려 줍니다. 실제 호출은 하지 않습니다. |
-| [LCEL 전후 비교](examples/lcel_compare.py) | `python -m examples.lcel_compare` | 같은 입력으로 두 방식을 실행해 핵심 코드와 결과를 나란히 보여줍니다. |
-| [LangGraph 분기](examples/routing.py) | `python -m examples.routing` | 모드를 직접 골랐을 때와 질문 유형을 판별한 뒤에 각각 어떤 답변 노드로 가는지 보여줍니다. |
-| [대화 메모리](examples/memory.py) | `python -m examples.memory` | 일상 대화와 코딩 대화 중 지금 답변에 함께 보낼 이전 대화를 고릅니다. |
-| [메모리 유무 비교](examples/memory_compare.py) | `python -m examples.memory_compare` 또는 `python -m examples.memory_compare --demo` | 보낸 메시지 목록을 보고 이름을 기억하는지 비교합니다. 키가 없으면 샘플 답을 보여 줍니다. |
+| [01 · OpenAI SDK 첫 호출](examples/ex01_hello_llm.py) | `python -m examples.ex01_hello_llm` | 코드에 모델과 질문을 적고 답을 콘솔에 출력합니다. **키를 넣은 파일은 GitHub에 올리지 마세요.** |
+| [02 · LangChain 첫 호출](examples/ex02_hello_llm_langchain.py) | `python -m examples.ex02_hello_llm_langchain` | 01과 같은 모델에 같은 질문을 `invoke()`로 보냅니다. **키를 넣은 파일은 GitHub에 올리지 마세요.** |
+| [03 · OpenAI·Claude API](examples/ex03_llm_call.py) | `python -m examples.ex03_llm_call openai` 또는 `python -m examples.ex03_llm_call claude` | 각 회사의 SDK에 지시와 질문을 보내고 답을 받습니다. 선택한 API의 키가 필요합니다. |
+| [04 · 메모리 유무 비교](examples/ex04_memory_compare.py) | `python -m examples.ex04_memory_compare` 또는 `python -m examples.ex04_memory_compare --demo` | 보낸 메시지 목록을 보고 이름을 기억하는지 비교합니다. 키가 없으면 샘플 답을 보여 줍니다. |
+| [05 · LangChain 단계별 호출](examples/ex05_langchain_steps.py) | `python -m examples.ex05_langchain_steps` | 템플릿 → 모델 → 답 순서로 한 단계씩 호출합니다. |
+| [06 · LangChain LCEL](examples/ex06_langchain_pipeline.py) | `python -m examples.ex06_langchain_pipeline` | LCEL(`\|`로 단계를 잇는 LangChain 문법)로 `prompt \| model`처럼 템플릿과 모델을 연결합니다. 예제 모델이 전달받은 메시지를 보여 줍니다. |
+| [07 · LCEL 전후 비교](examples/ex07_lcel_compare.py) | `python -m examples.ex07_lcel_compare` | 같은 입력으로 두 방식을 실행해 핵심 코드와 결과를 나란히 보여 줍니다. |
+| [08 · LLM 옵션](examples/ex08_langchain_options.py) | `python -m examples.ex08_langchain_options` | `temperature`, `top_p`, `top_k`, 추론 강도(`reasoning`·`effort`), `max_tokens`가 API 요청에 어떤 값으로 들어가는지 출력합니다. 모델별로 받지 않는 옵션도 알려 줍니다. |
+| [09 · 대화 메모리](examples/ex09_memory.py) | `python -m examples.ex09_memory` | 일상 대화와 코딩 대화 중 지금 답변에 함께 보낼 이전 대화를 고릅니다. |
+| [10 · LangGraph 분기](examples/ex10_routing.py) | `python -m examples.ex10_routing` | 모드를 직접 골랐을 때와 질문 유형을 판별한 뒤에 각각 어떤 답변 노드로 가는지 보여 줍니다. |
 
 [app.py](app.py)는 위 기능을 채팅 화면에 연결합니다. **자유 질문**이 들어오면 실제 분류 모델을 호출합니다. `python -m unittest`를 실행하면 분기 횟수와 함께 보내는 최근 대화의 범위를 확인할 수 있습니다. A/B 입력이 제대로 전달되는지도 확인할 수 있습니다.
 

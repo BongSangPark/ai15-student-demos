@@ -1,9 +1,9 @@
 from openai import OpenAI
 
 API_KEY = "여기에-내-OpenAI-키를-붙여넣으세요"
-# 실습용입니다. 키를 넣은 파일은 GitHub에 올리지 마세요. 실제 앱은 .env 를 씁니다(llm_call.py 참고)
+# 실습용입니다. 키를 넣은 파일은 GitHub에 올리지 마세요. 실제 앱은 .env 를 씁니다(ex03_llm_call.py 참고)
 if API_KEY == "여기에-내-OpenAI-키를-붙여넣으세요":
-    print("hello_llm.py를 열고 API_KEY에 내 OpenAI 키를 붙여넣은 뒤 다시 실행하세요.")
+    print("ex01_hello_llm.py를 열고 API_KEY에 내 OpenAI 키를 붙여넣은 뒤 다시 실행하세요.")
     raise SystemExit
 
 client = OpenAI(api_key=API_KEY, base_url="https://api.openai.com/v1", timeout=20, max_retries=0)

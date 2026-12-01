@@ -3,7 +3,7 @@ from typing import Literal, NotRequired, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from .memory import history_for
+from .ex09_memory import history_for
 
 
 # 경로(daily, coding)와 질문 방식(daily, coding, auto)의 이름표입니다.

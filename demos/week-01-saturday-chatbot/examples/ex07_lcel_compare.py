@@ -2,8 +2,8 @@
 from langchain_core.messages import AIMessage
 from langchain_core.runnables import RunnableLambda
 
-from .langchain_pipeline import answer as answer_with_lcel
-from .langchain_steps import answer as answer_with_steps
+from .ex06_langchain_pipeline import answer as answer_with_lcel
+from .ex05_langchain_steps import answer as answer_with_steps
 
 
 # 장표에 옮겨 쓸 핵심 코드입니다. 실제 코드는 각 파일의 answer() 함수에 있습니다.

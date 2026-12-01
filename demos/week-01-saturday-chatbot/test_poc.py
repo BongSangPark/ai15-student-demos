@@ -4,21 +4,21 @@ from contextlib import redirect_stdout
 from io import StringIO
 from unittest.mock import patch
 
-from examples.memory import history_for
-from examples.routing import build_graph
-from examples.langchain_pipeline import answer as pipeline_answer, compare_prompts
-from examples.langchain_steps import answer as steps_answer, compare_prompts as steps_compare_prompts
-from examples.langchain_options import MESSAGES, option_examples, request_settings
+from examples.ex05_langchain_steps import answer as steps_answer, compare_prompts as steps_compare_prompts
+from examples.ex06_langchain_pipeline import answer as pipeline_answer, compare_prompts
+from examples.ex08_langchain_options import MESSAGES, option_examples, request_settings
+from examples.ex09_memory import history_for
+from examples.ex10_routing import build_graph
 from langchain_core.messages import AIMessage
 from langchain_core.runnables import RunnableLambda
 
 
 class ChatbotTest(unittest.TestCase):
     def test_memory_demo_sends_name_with_final_question_only_with_memory(self):
-        from examples.memory_compare import main
+        from examples.ex04_memory_compare import main
 
         output = StringIO()
-        with patch.dict('os.environ', {}, clear=True), patch('examples.memory_compare.load_dotenv'), redirect_stdout(output):
+        with patch.dict('os.environ', {}, clear=True), patch('examples.ex04_memory_compare.load_dotenv'), redirect_stdout(output):
             main(['--demo'])
 
         self.assertIn('샘플 모드', output.getvalue())

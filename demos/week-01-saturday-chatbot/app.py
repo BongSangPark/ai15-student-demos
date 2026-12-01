@@ -11,8 +11,8 @@ from langchain_core.runnables import RunnableLambda
 from langchain_openai import ChatOpenAI
 from pydantic import BaseModel
 
-from examples.langchain_pipeline import answer, compare_prompts
-from examples.routing import build_graph, sample_classify
+from examples.ex06_langchain_pipeline import answer, compare_prompts
+from examples.ex10_routing import build_graph, sample_classify
 
 
 # 같은 폴더의 .env 파일에서 API 키를 읽어 옵니다.
