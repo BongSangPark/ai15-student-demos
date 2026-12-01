@@ -45,7 +45,7 @@ description: 토요일 챗봇 실습 환경을 설정할 때 씁니다. "챗봇 
 | `.venv/` | 가상환경 폴더 | 2단계에서 생성. 이미 있으면 그대로 사용 |
 | `app.py` | Streamlit 챗봇 화면 | 8단계에서 실행 |
 | `test_poc.py` | 키 없이 도는 확인 테스트 | 7단계에서 실행 |
-| `examples/ex01~ex10_*.py` | 단계별 예제 | 설치 확인 뒤 `python -m examples.ex01_hello_llm`처럼 실행 |
+| `examples/ex01~ex11_*.py` | 단계별 예제 | 설치 확인 뒤 `python -m examples.ex01_hello_llm`처럼 실행. 11번(Streamlit 화면 배치)은 `python -m streamlit run examples/ex11_streamlit_layout.py` |
 | `README.md` | 사람이 읽는 설치·실행 안내 | 명령이 헷갈리면 이 파일을 기준으로 함 |
 
 설치가 끝나면 `.venv`, `.env`(키는 수강생이 직접 입력), 테스트 `OK`, 앱 실행 주소(http://127.0.0.1:8515/) 네 가지를 수강생에게 한 번에 정리해 알려 줍니다.
@@ -68,6 +68,8 @@ description: 토요일 챗봇 실습 환경을 설정할 때 씁니다. "챗봇 
 3. **패키지 설치**: 가상환경의 Python으로 설치합니다.
    - Windows: `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`
    - Mac: `./.venv/bin/python -m pip install -r requirements.txt`
+   - **Streamlit도 이 명령으로 함께 설치됩니다.** `requirements.txt`에 `streamlit==1.62.0`이 들어 있으므로 `pip install streamlit`을 따로 실행하지 않습니다. 특히 가상환경 밖(컴퓨터 기본 Python)에 설치하지 않습니다.
+   - Streamlit 설치 확인: Windows `.\.venv\Scripts\python.exe -m streamlit version` · Mac `./.venv/bin/python -m streamlit version`. `Streamlit, version 1.62.0`이 나와야 합니다.
 4. **설치 점검**: 같은 Python으로 `-m pip check`를 실행합니다. `No broken requirements found.`가 나와야 합니다.
 5. **`.env` 만들기**: `.env`가 없을 때만 `.env.example`을 복사해 `.env`로 저장합니다. 이미 있으면 그대로 둡니다.
 6. **키 안내**: 수강생이 `.env`를 직접 열어 `OPENAI_API_KEY=`와 `ANTHROPIC_API_KEY=` 뒤에 키를 붙여넣고 저장하게 합니다. 키가 없어도 샘플 모드는 바로 쓸 수 있다고 알려 줍니다.
