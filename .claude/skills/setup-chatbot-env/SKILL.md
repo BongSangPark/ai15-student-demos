@@ -85,4 +85,5 @@ description: 토요일 챗봇 실습 환경을 설정할 때 씁니다. "챗봇 
 | 3.11이 아닌 버전이 잡힙니다 | 명령의 `3.11`을 설치된 버전으로 바꾸거나 3.11 이상을 설치합니다. 3.10 이하에서는 `langchain-core`가 설치되지 않습니다. |
 | `pip install`이 실패하거나 예전 환경 같습니다 | `.venv`의 Python 버전이 3.11 이상인지 `.\.venv\Scripts\python.exe --version`으로 확인합니다. 낮으면 수강생에게 확인받고 `.venv` 폴더를 지운 뒤 2단계부터 다시 합니다. |
 | 포트 8515가 이미 사용 중입니다 | 먼저 켠 터미널에서 `Ctrl+C`로 멈추고 다시 실행합니다. 그래도 같으면 명령 끝의 `8515`를 `8516`으로 바꾸고 브라우저 주소의 포트도 맞춥니다. |
+| `streamlit run app.py`에서 `No module named 'langchain_anthropic'` 오류가 납니다 | 가상환경이 아닌 컴퓨터 기본 Python의 streamlit이 실행된 것입니다. `streamlit run`만 쓰지 말고 8단계 명령처럼 `.venv`의 Python으로 `-m streamlit run app.py`를 실행합니다. Git Bash에서는 `source .venv/Scripts/activate`로 가상환경을 켜도 됩니다. |
 | 앱에서 "키 설정 필요"가 보입니다 | **실행 방식**을 **샘플**로 바꾸거나 `.env`에 키를 넣고 앱을 `Ctrl+C`로 멈춘 뒤 다시 켭니다. |

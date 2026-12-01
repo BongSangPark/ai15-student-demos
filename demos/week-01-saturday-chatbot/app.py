@@ -3,7 +3,15 @@ import os
 from pathlib import Path
 from typing import Literal
 
+import importlib.util
+
 import streamlit as st
+
+# 가상환경(.venv)이 아닌 컴퓨터 기본 Python으로 실행하면 패키지가 없어 여기서 멈추고 실행 방법을 알려 줍니다.
+if importlib.util.find_spec("langchain_anthropic") is None:
+    st.error(r"가상환경의 Python으로 실행하세요. Windows: `.\.venv\Scripts\python.exe -m streamlit run app.py` · Mac: `./.venv/bin/python -m streamlit run app.py`")
+    st.stop()
+
 from dotenv import load_dotenv
 from langchain_anthropic import ChatAnthropic
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
