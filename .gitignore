@@ -22,3 +22,7 @@ desktop.ini
 *.egg-info/
 .coverage
 htmlcov/
+
+# Local links created by `streamlit skills`
+.agents/skills/developing-with-streamlit
+.claude/skills/developing-with-streamlit
