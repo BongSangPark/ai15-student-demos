@@ -7,6 +7,49 @@ description: 토요일 챗봇 실습 환경을 설정할 때 씁니다. "챗봇 
 
 `app.py`와 `requirements.txt`가 있는 폴더(`demos/week-01-saturday-chatbot`)에서 아래 순서대로 한 단계씩 진행합니다. 명령은 README와 같습니다. 각 단계의 결과를 수강생에게 한 줄로 알려 주고, 막히면 맨 아래 표를 보세요.
 
+## 필요한 환경과 파일
+
+시작하기 전에 아래 목록을 기준으로 무엇이 있고 무엇이 없는지 먼저 확인합니다. 없는 것만 설치하거나 만듭니다.
+
+### 컴퓨터에 설치돼 있어야 하는 프로그램
+
+| 프로그램 | 버전 | 확인 명령 | 없을 때 |
+|---|---|---|---|
+| Python | 3.11 이상 (실습 기준 3.11) | Windows `py -3.11 --version` · Mac `python3.11 --version` | [python.org](https://www.python.org/downloads/)에서 설치하고 터미널을 새로 엽니다. Windows는 설치 화면에서 "Add python.exe to PATH"를 켭니다. |
+| Git | 아무 버전 | `git --version` | [git-scm.com](https://git-scm.com/downloads)에서 설치합니다. 저장소를 clone할 때 필요합니다. |
+| VS Code | 아무 버전 | 앱 실행 | [code.visualstudio.com](https://code.visualstudio.com/)에서 설치합니다. |
+
+### 가상환경(.venv)에 설치할 패키지
+
+`requirements.txt`에 고정된 버전 그대로 설치합니다. 버전을 바꾸거나 다른 패키지를 더하지 않습니다.
+
+| 패키지 | 버전 | 쓰임 |
+|---|---|---|
+| streamlit | 1.62.0 | 브라우저 채팅 화면 |
+| langchain-core | 1.8.5 | 프롬프트 템플릿, 메시지, 체인 |
+| langchain-openai | 1.8.5 | LangChain에서 OpenAI 모델 호출 |
+| langchain-anthropic | 1.7.13 | LangChain에서 Claude 모델 호출 |
+| langgraph | 1.2.24 | 질문 분류 후 모델을 고르는 분기 흐름 |
+| openai | 3.60.0 | OpenAI 공식 SDK |
+| anthropic | 2.15.0 | Anthropic(Claude) 공식 SDK |
+| pydantic | 2.14.4 | 분류 결과 같은 구조화된 데이터 |
+| python-dotenv | 1.2.4 | `.env` 파일에서 API 키 읽기 |
+
+### 실습 폴더(`demos/week-01-saturday-chatbot`)의 파일
+
+| 파일 | 역할 | 설치 중 할 일 |
+|---|---|---|
+| `requirements.txt` | 설치할 패키지 목록 | 3단계에서 사용 |
+| `.env.example` | API 키 자리표시(`OPENAI_API_KEY=`, `ANTHROPIC_API_KEY=`) | `.env`가 없을 때만 복사 |
+| `.env` | 수강생의 실제 API 키 | 만들기만 하고 열거나 출력하지 않음. GitHub에 올라가지 않음 |
+| `.venv/` | 가상환경 폴더 | 2단계에서 생성. 이미 있으면 그대로 사용 |
+| `app.py` | Streamlit 챗봇 화면 | 8단계에서 실행 |
+| `test_poc.py` | 키 없이 도는 확인 테스트 | 7단계에서 실행 |
+| `examples/ex01~ex10_*.py` | 단계별 예제 | 설치 확인 뒤 `python -m examples.ex01_hello_llm`처럼 실행 |
+| `README.md` | 사람이 읽는 설치·실행 안내 | 명령이 헷갈리면 이 파일을 기준으로 함 |
+
+설치가 끝나면 `.venv`, `.env`(키는 수강생이 직접 입력), 테스트 `OK`, 앱 실행 주소(http://127.0.0.1:8515/) 네 가지를 수강생에게 한 번에 정리해 알려 줍니다.
+
 ## 지켜야 할 것
 
 - API 키를 묻지 않고 화면에 출력하지 않습니다. `.env`는 열어서 내용을 보여 주지 않습니다.
