@@ -93,6 +93,7 @@ python3.11 -m venv .venv
 | [08 · LLM 옵션](examples/ex08_langchain_options.py) | `python -m examples.ex08_langchain_options` | `temperature`, `top_p`, `top_k`, 추론 강도(`reasoning`·`effort`), `max_tokens`가 API 요청에 어떤 값으로 들어가는지 출력합니다. 모델별로 받지 않는 옵션도 알려 줍니다. |
 | [08-1 · OpenAI 옵션 (왕초보)](examples/ex08_1_openai_options.py) | `python -m examples.ex08_1_openai_options` | `temperature`, `top_p`, `max_tokens`를 코드에 직접 적고 GPT-4.1 mini를 호출합니다. 줄마다 쉬운 주석이 있습니다. |
 | [08-2 · Claude 옵션 (왕초보)](examples/ex08_2_claude_options.py) | `python -m examples.ex08_2_claude_options` | `temperature`, `top_k`, `max_tokens`를 코드에 직접 적고 Claude Haiku 4.5를 호출합니다. 8-1과 나란히 비교해 보세요. |
+| [08-3 · LangChain을 쓰는 이유](examples/ex08_3_langchain_benefits.py) | `python -m examples.ex08_3_langchain_benefits` | ① 회사를 바꿔도 같은 호출 코드 ② OpenAI가 실패하면 Claude로 자동 전환(`with_fallbacks`) ③ 답을 파이썬 객체로 받기(`with_structured_output`)를 차례로 실행합니다. |
 | [09 · 대화 메모리](examples/ex09_memory.py) | `python -m examples.ex09_memory` | 일상 대화와 코딩 대화 중 지금 답변에 함께 보낼 이전 대화를 고릅니다. |
 | [10 · LangGraph 분기](examples/ex10_routing.py) | `python -m examples.ex10_routing` | 모드를 직접 골랐을 때와 질문 유형을 판별한 뒤에 각각 어떤 답변 노드로 가는지 보여 줍니다. |
 | [11 · Streamlit 화면 배치](examples/ex11_streamlit_layout.py) | `python -m streamlit run examples/ex11_streamlit_layout.py` | LLM 없이 헤더, 사이드바, 섹션, 카드, 탭, 버튼, 입력창, 모달, 토스트, 푸터를 배치한 화면입니다. 교안의 화면 용어가 어떤 함수인지 확인합니다. |

@@ -14,6 +14,8 @@ if not os.getenv("OPENAI_API_KEY"):
     raise SystemExit
 
 model = ChatOpenAI(model="gpt-4.1-mini")  # 키는 OPENAI_API_KEY에서 자동으로 가져옵니다.
+# Claude로 바꾸려면 이 한 줄만 ChatAnthropic(model="claude-haiku-4-5", max_tokens=200)으로 바꾸면 됩니다.
+# 아래 invoke()와 .text는 그대로 둡니다. SDK로 직접 부를 때는 ex01처럼 회사마다 호출 코드를 새로 써야 합니다.
 response = model.invoke([
     SystemMessage(content="초보자도 이해할 수 있도록 한국어로 한 문장만 답해 줘."),
     HumanMessage(content="Python 가상환경이 뭐예요?"),

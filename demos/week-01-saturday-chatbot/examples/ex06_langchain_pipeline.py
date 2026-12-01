@@ -1,6 +1,7 @@
 """LCEL(`|`)로 템플릿과 모델을 이어 답을 받는 예제입니다. API 키 없이 실행됩니다."""
 
-# 
+# answer()의 model 자리에 ChatOpenAI를 넣든 ChatAnthropic을 넣든 똑같이 동작합니다.
+# 토요일 챗봇(app.py)이 일상(OpenAI)과 코딩(Claude)을 이 함수 하나로 부르는 이유입니다.
 from langchain_core.messages import AIMessage
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.runnables import RunnableLambda
