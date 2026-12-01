@@ -83,7 +83,7 @@ python3.11 -m venv .venv
 
 | 파일 | 실행 명령 | 어디를 보면 되나요? |
 |---|---|---|
-| [01 · OpenAI SDK 첫 호출](examples/ex01_hello_llm.py) | `python -m examples.ex01_hello_llm` | 코드에 모델과 질문을 적고 답을 콘솔에 출력합니다. **키를 넣은 파일은 GitHub에 올리지 마세요.** |
+| [01 · OpenAI SDK 첫 호출](examples/ex01_hello_llm.py) | `python -m examples.ex01_hello_llm` | 코드에 모델과 질문을 적고 답을 콘솔에 출력합니다. 키는 `.env`에서 읽습니다. `examples` 폴더에서 `python ex01_hello_llm.py`로 실행해도 됩니다. |
 | [02 · LangChain 첫 호출](examples/ex02_hello_llm_langchain.py) | `python -m examples.ex02_hello_llm_langchain` | 01과 같은 모델에 같은 질문을 `invoke()`로 보냅니다. **키를 넣은 파일은 GitHub에 올리지 마세요.** |
 | [03 · OpenAI·Claude API](examples/ex03_llm_call.py) | `python -m examples.ex03_llm_call openai` 또는 `python -m examples.ex03_llm_call claude` | 각 회사의 SDK에 지시와 질문을 보내고 답을 받습니다. 선택한 API의 키가 필요합니다. |
 | [04 · 메모리 유무 비교](examples/ex04_memory_compare.py) | `python -m examples.ex04_memory_compare` 또는 `python -m examples.ex04_memory_compare --demo` | 보낸 메시지 목록을 보고 이름을 기억하는지 비교합니다. 키가 없으면 샘플 답을 보여 줍니다. |
