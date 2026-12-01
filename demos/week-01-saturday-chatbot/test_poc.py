@@ -1,5 +1,8 @@
 """챗봇 예제들이 API 키 없이 올바르게 동작하는지 확인하는 테스트입니다."""
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
+from unittest.mock import patch
 
 from examples.memory import history_for
 from examples.routing import build_graph
@@ -11,6 +14,20 @@ from langchain_core.runnables import RunnableLambda
 
 
 class ChatbotTest(unittest.TestCase):
+    def test_memory_demo_sends_name_with_final_question_only_with_memory(self):
+        from examples.memory_compare import main
+
+        output = StringIO()
+        with patch.dict('os.environ', {}, clear=True), patch('examples.memory_compare.load_dotenv'), redirect_stdout(output):
+            main(['--demo'])
+
+        self.assertIn('샘플 모드', output.getvalue())
+        without_memory, with_memory = output.getvalue().split('메모리 있음', 1)
+        self.assertNotIn('민아', without_memory.rsplit('보낸 메시지 목록', 1)[-1].split('모델:', 1)[0])
+        final_messages = with_memory.rsplit('보낸 메시지 목록', 1)[-1].split('모델:', 1)[0]
+        self.assertIn('user: 제 이름은 민아입니다.', final_messages)
+        self.assertIn('user: 제 이름이 뭐였죠?', final_messages)
+
     def test_manual_routes_once_and_auto_classifies_before_answering(self):
         calls = []
 
