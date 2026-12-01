@@ -91,6 +91,8 @@ python3.11 -m venv .venv
 | [06 · LangChain LCEL](examples/ex06_langchain_pipeline.py) | `python -m examples.ex06_langchain_pipeline` | LCEL(`\|`로 단계를 잇는 LangChain 문법)로 `prompt \| model`처럼 템플릿과 모델을 연결합니다. 예제 모델이 전달받은 메시지를 보여 줍니다. |
 | [07 · LCEL 전후 비교](examples/ex07_lcel_compare.py) | `python -m examples.ex07_lcel_compare` | 같은 입력으로 두 방식을 실행해 핵심 코드와 결과를 나란히 보여 줍니다. |
 | [08 · LLM 옵션](examples/ex08_langchain_options.py) | `python -m examples.ex08_langchain_options` | `temperature`, `top_p`, `top_k`, 추론 강도(`reasoning`·`effort`), `max_tokens`가 API 요청에 어떤 값으로 들어가는지 출력합니다. 모델별로 받지 않는 옵션도 알려 줍니다. |
+| [08-1 · OpenAI 옵션 (왕초보)](examples/ex08_1_openai_options.py) | `python -m examples.ex08_1_openai_options` | `temperature`, `top_p`, `max_tokens`를 코드에 직접 적고 GPT-4.1 mini를 호출합니다. 줄마다 쉬운 주석이 있습니다. |
+| [08-2 · Claude 옵션 (왕초보)](examples/ex08_2_claude_options.py) | `python -m examples.ex08_2_claude_options` | `temperature`, `top_k`, `max_tokens`를 코드에 직접 적고 Claude Haiku 4.5를 호출합니다. 8-1과 나란히 비교해 보세요. |
 | [09 · 대화 메모리](examples/ex09_memory.py) | `python -m examples.ex09_memory` | 일상 대화와 코딩 대화 중 지금 답변에 함께 보낼 이전 대화를 고릅니다. |
 | [10 · LangGraph 분기](examples/ex10_routing.py) | `python -m examples.ex10_routing` | 모드를 직접 골랐을 때와 질문 유형을 판별한 뒤에 각각 어떤 답변 노드로 가는지 보여 줍니다. |
 | [11 · Streamlit 화면 배치](examples/ex11_streamlit_layout.py) | `python -m streamlit run examples/ex11_streamlit_layout.py` | LLM 없이 헤더, 사이드바, 섹션, 카드, 탭, 버튼, 입력창, 모달, 토스트, 푸터를 배치한 화면입니다. 교안의 화면 용어가 어떤 함수인지 확인합니다. |
