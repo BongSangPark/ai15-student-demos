@@ -24,7 +24,8 @@ from examples.ex10_routing import build_graph, sample_classify
 
 
 # 같은 폴더의 .env 파일에서 API 키를 읽어 옵니다.
-load_dotenv(Path(__file__).with_name('.env'))
+# override=True: 앱을 켠 채로 .env의 키를 바꿔도 다음 질문부터 새 키를 씁니다.
+load_dotenv(Path(__file__).with_name('.env'), override=True)
 
 # 화면에 보이는 이름, 모델, 키, 시스템 프롬프트를 한곳에 모아 둡니다.
 MODE_NAMES = {'daily': '일상 질문', 'coding': '코딩 질문', 'auto': '자유 질문'}
@@ -164,8 +165,9 @@ with chat_tab:
                     result = graph.invoke({'mode': mode, 'question': question, 'turns': turns})
                     if not result['answer'].strip():
                         raise ValueError('Empty model output')
-            except Exception:
-                st.error('답변을 받지 못했어요. API 키, 사용량 한도와 인터넷 연결을 확인해 주세요.')
+            except Exception as error:
+                # 오류 종류를 함께 보여 줍니다. AuthenticationError면 키가 틀리거나 폐기된 것입니다.
+                st.error(f'답변을 받지 못했어요. API 키, 사용량 한도와 인터넷 연결을 확인해 주세요. ({type(error).__name__})')
             else:
                 # 5) 답변을 대화 기록에 저장하고 화면에 보여줍니다. 기록은 최근 30개만 남깁니다.
                 turns.append({'route': result['route'], 'mode': mode, 'question': question, 'answer': result['answer']})
@@ -194,8 +196,8 @@ with compare_tab:
                 with st.spinner('두 답변을 준비하는 중…'):
                     # 같은 질문에 시스템 프롬프트 A와 B로 두 번 답을 받습니다.
                     responses = compare_prompts(model_for(compare_route), *inputs)
-            except Exception:
-                st.error('비교 답변을 받지 못했어요. API 키, 사용량 한도와 인터넷 연결을 확인해 주세요.')
+            except Exception as error:
+                st.error(f'비교 답변을 받지 못했어요. API 키, 사용량 한도와 인터넷 연결을 확인해 주세요. ({type(error).__name__})')
             else:
                 for column, label, response in zip(st.columns(2), ('답변 A', '답변 B'), responses, strict=True):
                     with column.container(border=True):
