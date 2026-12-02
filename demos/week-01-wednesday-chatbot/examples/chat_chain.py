@@ -1,6 +1,7 @@
 """콘솔과 Streamlit이 함께 쓰는 응답 함수입니다."""
 
 import json
+
 from anthropic import AnthropicError
 from langchain_core.exceptions import OutputParserException
 from langchain_core.messages import AIMessage
@@ -9,10 +10,7 @@ from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.runnables import RunnableLambda
 from langsmith import tracing_context
 
-if __package__:
-    from .sdk_chat import API_URL, MODEL, SAMPLE_ANSWERS, ChatError, read_api_key, sample_answer
-else:
-    from sdk_chat import API_URL, MODEL, SAMPLE_ANSWERS, ChatError, read_api_key, sample_answer
+from .sdk_chat import API_URL, MODEL, ChatError, read_api_key, sample_answer
 
 
 prompt = ChatPromptTemplate.from_messages([
@@ -34,9 +32,9 @@ def model_response(chain, question, history=None):
     if not question:
         raise ChatError("질문을 입력하세요.")
 
-    # 모델은 한 번만 부르고, 실습 중 LangSmith 추적은 끕니다.
     with tracing_context(enabled=False):
         try:
+            # Claude 모델이면 API에 요청하고 샘플 모델이면 이 PC에서 답을 꺼내요.
             message = chain.invoke({"question": question, "history": history or []})
         except AnthropicError:
             raise ChatError("Claude 응답을 받지 못했어요. API 키와 연결 상태를 확인하세요.") from None
@@ -78,7 +76,7 @@ sample_model = RunnableLambda(sample_reply)
 
 
 def live_model(model=MODEL):
-    # 실제 API 모드를 고른 뒤에만 키를 읽어요.
+    # 키를 읽고 요청에 쓸 Claude 모델과 JSON 형식을 준비해요.
     from langchain_anthropic import ChatAnthropic
 
     return ChatAnthropic(

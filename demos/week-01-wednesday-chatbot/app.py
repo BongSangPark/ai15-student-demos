@@ -18,6 +18,7 @@ with st.sidebar:
     if mode == "Claude API":
         st.warning("질문을 보내면 이전 문답도 Claude API에 전송해요. API 비용이 들 수 있어요.")
 
+# 같은 세션의 문답을 서버에서 꺼내 화면에 다시 그려요.
 messages = st.session_state.setdefault("messages", [])
 for role, content in messages:
     st.chat_message(role).text(content)
@@ -31,10 +32,12 @@ if question is not None:
         st.chat_message("user").text(question)
         try:
             model = live_model() if mode == "Claude API" else sample_model
+            # 새 질문과 이전 문답을 함께 보내요.
             _, result = answer(model, question, messages)
         except ChatError as error:
             st.error(str(error))
         else:
+            # JSON의 answer를 답변 말풍선에 쓰고 성공한 문답을 기록해요.
             reply = result["answer"]
             st.chat_message("assistant").text(reply)
             messages.extend([("user", question), ("assistant", reply)])

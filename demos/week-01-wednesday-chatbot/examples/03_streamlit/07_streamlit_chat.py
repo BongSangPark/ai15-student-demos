@@ -4,6 +4,7 @@ import streamlit as st
 
 
 st.title("샘플 채팅")
+# 입력으로 코드가 다시 실행돼도 같은 탭의 문답을 꺼내요.
 messages = st.session_state.setdefault("messages", [])
 
 for role, text in messages:

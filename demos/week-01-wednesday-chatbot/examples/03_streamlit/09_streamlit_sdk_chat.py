@@ -1,8 +1,12 @@
 """콘솔에서 쓴 SDK 함수에 Streamlit 채팅을 연결해요."""
 
+import sys
+from pathlib import Path
+
 import streamlit as st
 
-from sdk_chat import ChatError, get_reply
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from examples.sdk_chat import ChatError, get_reply
 
 
 st.title("Claude SDK 채팅")
@@ -19,6 +23,7 @@ if question and question.strip():
     question = question.strip()
     st.chat_message("user").text(question)
     try:
+        # 콘솔에서 쓴 함수에 현재 질문과 이전 문답을 함께 넘겨요.
         reply = get_reply(question, messages, live=live)
     except ChatError as error:
         st.error(str(error))

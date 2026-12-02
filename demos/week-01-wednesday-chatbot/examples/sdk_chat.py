@@ -29,6 +29,7 @@ class ChatError(Exception):
 
 
 def read_api_key():
+    # 터미널에 키가 없을 때 실습 폴더의 .env를 읽어요.
     key = os.getenv("ANTHROPIC_API_KEY", "").strip()
     if not key:
         key = (dotenv_values(ENV_FILE).get("ANTHROPIC_API_KEY") or "").strip()
@@ -52,6 +53,7 @@ def get_reply(question, history=(), *, live=False):
     messages.append({"role": "user", "content": question})
     try:
         with Anthropic(api_key=read_api_key(), base_url=API_URL, timeout=30, max_retries=0) as client:
+            # 이전 문답과 새 질문을 Claude API로 보내는 줄이에요.
             response = client.messages.create(
                 model=MODEL, system=SYSTEM_PROMPT, max_tokens=500, messages=messages,
             )

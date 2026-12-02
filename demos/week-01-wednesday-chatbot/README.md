@@ -1,6 +1,6 @@
 # 수요일 실습 · 가상환경 챗봇
 
-Claude SDK 호출부터 Streamlit 채팅까지 번호 순서로 코드를 읽습니다. 수업에서는 **05번에서 JSON 응답 한 건을 읽고 07번에서 채팅 기록을 만든 뒤**, 루트의 `app.py`에서 두 흐름이 어떻게 만나는지 확인합니다. 모든 예제는 API 키 없이 샘플로 실행됩니다.
+Claude SDK 호출부터 Streamlit 채팅까지 번호 순서로 코드를 읽습니다. 수업에서는 **05번에서 JSON 응답 한 건을 읽고 07번에서 채팅 기록을 만든 뒤**, 루트의 `app.py`에서 두 흐름이 어떻게 만나는지 확인합니다. 콘솔 01–05번은 기본 실행 시 Claude에 요청합니다. API 키 없이 실습할 때는 03–05번에 `--sample`을 붙이고, Streamlit은 기본 화면에서 시작하세요.
 
 ## Claude에게 환경 설정 맡기기
 
@@ -22,7 +22,7 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip check
 .\.venv\Scripts\python.exe -c "import sys, streamlit, langchain_core, langchain_anthropic, langsmith, anthropic, dotenv; print(sys.executable)"
-.\.venv\Scripts\python.exe examples/05_langchain_output_parser.py
+.\.venv\Scripts\python.exe examples/02_langchain/05_langchain_output_parser.py --sample
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
@@ -34,7 +34,7 @@ py -3.11 -m venv .venv
 ./.venv/Scripts/python.exe -m pip install -r requirements.txt
 ./.venv/Scripts/python.exe -m pip check
 ./.venv/Scripts/python.exe -X utf8 -c "import sys, streamlit, langchain_core, langchain_anthropic, langsmith, anthropic, dotenv; print(sys.executable)"
-./.venv/Scripts/python.exe -X utf8 examples/05_langchain_output_parser.py
+./.venv/Scripts/python.exe -X utf8 examples/02_langchain/05_langchain_output_parser.py --sample
 ./.venv/Scripts/python.exe -m streamlit run app.py
 ```
 
@@ -46,7 +46,7 @@ python3.11 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m pip check
 .venv/bin/python -c "import sys, streamlit, langchain_core, langchain_anthropic, langsmith, anthropic, dotenv; print(sys.executable)"
-.venv/bin/python examples/05_langchain_output_parser.py
+.venv/bin/python examples/02_langchain/05_langchain_output_parser.py --sample
 .venv/bin/python -m streamlit run app.py
 ```
 
@@ -69,30 +69,32 @@ python3.11 -m venv .venv
 
 ## 코드 읽는 순서
 
-아래 명령은 실습 폴더에서 실행합니다. `python` 대신 위에 나온 내 터미널의 `.venv` Python 경로를 쓰면 됩니다. 01–04번에서는 파일 위쪽의 `question`을 바꿔 실행해 보세요.
+아래 명령은 실습 폴더에서 실행합니다. `python` 대신 위에 나온 내 터미널의 `.venv` Python 경로를 쓰면 됩니다. 01–05번은 파일 위쪽의 `question`을 바꿔 실행해 보세요. 키가 없으면 01·02번은 코드만 읽고 03–05번의 샘플 명령을 쓰세요.
 
 | 순서 | 실행 명령 | 읽을 부분 |
 |---|---|---|
-| 01 | `python examples/01_sdk_basic.py` | 모델명, 시스템 지시, 질문을 Claude SDK에 넘기는 줄 |
-| 02 | `python examples/02_sdk_dotenv.py` | 이 실습 폴더의 `.env` 경로를 찾는 줄 |
-| 03 | `python examples/03_sdk_functions.py` | `examples/sdk_chat.py`에서 키를 읽고 답을 만드는 함수 |
-| 04 | `python examples/04_langchain_console.py` | `prompt \| model`로 연결한 뒤 원문을 출력하는 줄 |
-| **05** | `python examples/05_langchain_output_parser.py` | **같은 응답에서 JSON 원문, `dict`, 설명과 명령을 확인** |
-| 06 | `python -m streamlit run examples/06_streamlit_layout.py` | 본문, 사이드바, `st.columns`로 만든 두 열 |
-| **07** | `python -m streamlit run examples/07_streamlit_chat.py` | **입력, 말풍선, `st.session_state`에 저장하는 문답** |
-| 08 | `python -m streamlit run examples/08_streamlit_dotenv.py` | 화면의 질문을 `.env`와 Claude SDK에 연결 |
-| 09 | `python -m streamlit run examples/09_streamlit_sdk_chat.py` | 콘솔에서 쓴 `get_reply` 함수에 이전 문답을 전달 |
+| 01 | `python examples/01_claude_sdk/01_sdk_basic.py` | 터미널의 `ANTHROPIC_API_KEY`로 모델명, 지시, 질문을 Claude에 보내기 |
+| 02 | `python examples/01_claude_sdk/02_sdk_dotenv.py` | 실습 폴더 루트의 `.env`에서 키를 읽고 Claude에 보내기 |
+| 03 | `python examples/01_claude_sdk/03_sdk_functions.py --sample` | `examples/sdk_chat.py`에서 키를 읽고 답을 만드는 함수 |
+| 04 | `python examples/02_langchain/04_langchain_console.py --sample` | `prompt \| model`로 연결하고 `chain.invoke`에서 실행하는 흐름 |
+| **05** | `python examples/02_langchain/05_langchain_output_parser.py --sample` | **같은 응답에서 JSON 원문, `dict`, 설명과 명령을 확인** |
+| 06 | `python -m streamlit run examples/03_streamlit/06_streamlit_layout.py` | 본문, 사이드바, `st.columns`로 만든 두 열 |
+| **07** | `python -m streamlit run examples/03_streamlit/07_streamlit_chat.py` | **입력, 말풍선, `st.session_state`에 저장하는 문답** |
+| 08 | `python -m streamlit run examples/03_streamlit/08_streamlit_dotenv.py` | 화면의 질문을 `.env`와 Claude SDK에 연결 |
+| 09 | `python -m streamlit run examples/03_streamlit/09_streamlit_sdk_chat.py` | 콘솔에서 쓴 `get_reply` 함수에 이전 문답을 전달 |
 | 완성본 | `python -m streamlit run app.py` | 07번 채팅에 05번의 응답 읽기를 붙이고 `answer`를 말풍선에 표시 |
 
-05번 콘솔과 최종 앱은 `examples/chat_chain.py`를 함께 씁니다. 이 파일에서 `prompt | model`은 모델에 한 번만 요청합니다. `JsonOutputParser`에 넘기기 전에 원문의 JSON 문법을 검사하고, 파서가 읽은 `answer`와 `example`이 비었거나 문자열이 아니면 어떤 필드에 문제가 있는지 알려 줍니다.
+05번 콘솔과 최종 앱은 `examples/chat_chain.py`를 함께 씁니다. `prompt | model`로 둘을 연결하고 `chain.invoke`에서 모델을 한 번 실행합니다. `JsonOutputParser`에 넘기기 전에 원문의 JSON 문법을 검사합니다. 파서가 읽은 `answer`나 `example`이 비었거나 문자열이 아니면 문제가 있는 필드를 알려 줍니다.
 
 Streamlit은 입력할 때마다 `app.py`를 위에서부터 다시 실행합니다. 성공한 질문과 답은 서버의 `st.session_state`에 담아 두었다가 같은 세션에서 말풍선을 다시 그릴 때 씁니다. 답변 함수는 이전 문답과 지금 질문을 모델에 함께 넘깁니다. 샘플 모드는 현재 질문에 해당하는 예시를 골라 답합니다. 탭을 새로고침하면 새 세션에서 시작하며, 대화를 영구 저장하는 기능은 없습니다.
 
 ## 강사용 실제 API 시연
 
-이 폴더의 `.env.example`을 `.env`로 복사해 `ANTHROPIC_API_KEY=` 뒤에 본인 키를 넣으세요. 터미널에 설정한 `ANTHROPIC_API_KEY`가 있으면 그 값을 먼저 씁니다. 01번만 터미널 환경 변수에서 키를 읽고, 02번부터는 실습 폴더의 `.env`도 읽습니다.
+01번은 터미널 환경 변수 `ANTHROPIC_API_KEY`를 읽습니다. 02번을 실행하려면 이 실습 폴더에서 `.env.example`을 `.env`로 복사하고 `ANTHROPIC_API_KEY=` 뒤에 본인 키를 넣으세요. 01·02번은 실행하면 Claude에 한 번 요청합니다. 03번 이후 API 연동 예제는 터미널 환경 변수를 먼저 확인하고, 비어 있으면 같은 `.env`를 읽습니다.
 
-`python examples/05_langchain_output_parser.py --live`는 Claude API에 한 번 요청합니다. 01–04번은 파일에서 `live = True`로 바꿔 시연하고, 08–09번은 사이드바의 **Claude API로 답변 받기**를 선택합니다. 최종 앱은 **답변 모드**에서 **Claude API**를 선택한 뒤 질문을 보낼 때 요청합니다. 09번과 최종 앱은 이전 문답도 함께 보내며 비용이 들 수 있습니다. 샘플 모드에서는 `.env`에 키가 있어도 저장된 예시를 씁니다.
+03–05번은 위 표에서 `--sample`을 빼면 Claude API에 한 번 요청합니다. 05번은 예전 명령의 `--live`를 붙여도 같은 방식으로 실행합니다. 03–05번은 답변과 함께 첫 줄에 **Claude API** 또는 **샘플**을 표시합니다.
+
+08–09번은 사이드바의 **Claude API로 답변 받기**를 선택합니다. 최종 앱은 **답변 모드**에서 **Claude API**를 선택한 뒤 질문을 보낼 때 요청합니다. 09번과 최종 앱은 이전 문답도 함께 보내며 비용이 들 수 있습니다. 샘플 모드에서는 `.env`에 키가 있어도 저장된 예시를 씁니다.
 
 05번과 최종 앱은 Claude API에 `answer`와 `example`을 문자열로 달라고 요청합니다. [Claude API 구조화 출력 문서](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
 

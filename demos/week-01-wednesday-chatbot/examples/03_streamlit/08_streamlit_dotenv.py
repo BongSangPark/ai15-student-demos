@@ -19,7 +19,8 @@ if question and question.strip():
     st.chat_message("user").text(question)
     reply = "샘플 모드에서는 가상환경을 만드는 이유를 짧게 설명해요."
     if live:
-        env_file = Path(__file__).resolve().parents[1] / ".env"
+        # .env는 Python이 실행되는 곳에서 읽고 키는 화면에 표시하지 않아요.
+        env_file = Path(__file__).resolve().parents[2] / ".env"
         api_key = os.getenv("ANTHROPIC_API_KEY", "").strip()
         if not api_key:
             api_key = (dotenv_values(env_file).get("ANTHROPIC_API_KEY") or "").strip()
