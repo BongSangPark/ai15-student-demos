@@ -12,8 +12,10 @@ from .sdk_chat import API_URL, MODEL, ChatError, read_api_key
 
 
 prompt = ChatPromptTemplate.from_messages([
-    ("system", '쉬운 한국어로 답하세요. JSON 객체 하나만 보내세요. '
-               '"answer"에는 짧은 설명을, "example"에는 명령이나 예시를 문자열로 넣으세요.'),
+    # ("system", '쉬운 한국어로 답하세요. JSON 객체 하나만 보내세요. '
+    #            '"answer"에는 짧은 설명을, "example"에는 명령이나 예시를 문자열로 넣으세요.'),
+    ("system", '쉬운 한국어로 답하세요. '
+                   '"answer"에는 짧은 설명을, "langflow와 비교해서 설명하세요'),
     MessagesPlaceholder("history"),
     ("human", "{question}"),
 ])
