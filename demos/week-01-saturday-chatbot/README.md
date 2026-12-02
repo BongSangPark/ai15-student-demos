@@ -97,6 +97,7 @@ python3.11 -m venv .venv
 | [09 · 대화 메모리](examples/ex09_memory.py) | `python -m examples.ex09_memory` | 일상 대화와 코딩 대화 중 지금 답변에 함께 보낼 이전 대화를 고릅니다. |
 | [10 · LangGraph 분기](examples/ex10_routing.py) | `python -m examples.ex10_routing` | 모드를 직접 골랐을 때와 질문 유형을 판별한 뒤에 각각 어떤 답변 노드로 가는지 보여 줍니다. |
 | [11 · Streamlit 화면 배치](examples/ex11_streamlit_layout.py) | `python -m streamlit run examples/ex11_streamlit_layout.py` | LLM 없이 헤더, 사이드바, 섹션, 카드, 탭, 버튼, 입력창, 모달, 토스트, 푸터를 배치한 화면입니다. 교안의 화면 용어가 어떤 함수인지 확인합니다. |
+| [12 · 세션에 채팅 기록 남기기](examples/ex12_session_state_chat.py) | `python -m streamlit run examples/ex12_session_state_chat.py` | API 키 없이 두 번 질문합니다. 두 번째 답 아래에서 **이번에 샘플 모델이 받은 메시지**를 열어 첫 질문과 답이 들어갔는지 확인하세요. |
 
 [app.py](app.py)는 위 기능을 채팅 화면에 연결합니다. **자유 질문**이 들어오면 실제 분류 모델을 호출합니다. `python -m unittest`를 실행하면 분기 횟수와 함께 보내는 최근 대화의 범위를 확인할 수 있습니다. A/B 입력이 제대로 전달되는지도 확인할 수 있습니다.
 
