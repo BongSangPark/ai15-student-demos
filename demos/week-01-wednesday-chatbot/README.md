@@ -107,10 +107,10 @@ API 호출 없이 테스트하려면 `python -m unittest discover -s tests`를 �
 ## Vercel에서 Streamlit 챗봇 배포하기
 
 1. GitHub에 먼저 푸시한 뒤 Vercel에서 Git 저장소를 가져오세요. 예제의 배포 브랜치는 `main`, **Root Directory**는 `demos/week-01-wednesday-chatbot`입니다.
-2. Vercel은 기본 Python 3.12에서 `requirements.txt`의 패키지를 설치합니다. `pyproject.toml`이 진입점으로 지정한 `vercel_app.py`는 Streamlit의 실험적 ASGI 인터페이스인 `st.App`으로 기존 `app.py`를 실행합니다. 내 PC에서는 실습 폴더의 `.venv`로 `python -m streamlit run app.py`를 실행합니다.
+2. Vercel은 Python 3.12에서 `pyproject.toml`의 패키지를 설치합니다. 이 파일에서 진입점으로 지정한 `vercel_app.py`는 Streamlit의 실험적 ASGI 인터페이스인 `st.App`으로 기존 `app.py`를 실행합니다. 내 PC에서는 `requirements.txt`로 같은 버전의 패키지를 설치하고 실습 폴더의 `.venv`로 `python -m streamlit run app.py`를 실행합니다.
 3. 이후 `main`에 푸시하면 Vercel이 해당 커밋을 빌드합니다. **Deployments**에서 **Ready**와 Git 커밋을 확인한 뒤 앱을 열고 **샘플** 모드로 위의 두 질문을 보내세요. 질문과 답변이 네 개 보이면 채팅이 연결된 것입니다.
 
-앱 주소 뒤에 `/_stcore/health`를 붙여 열면 서버가 응답하는지 확인할 수 있습니다. `200 OK`가 나오면 앱으로 돌아가 두 질문을 보내 보세요.
+수업에서 쓰는 앱 주소는 [가상환경 챗봇](https://ai15-week1-wednesday-chatbot.vercel.app/)입니다. 앱 주소 뒤에 `/_stcore/health`를 붙여 열면 서버가 응답하는지 확인할 수 있습니다. `200 OK`가 나오면 앱으로 돌아가 두 질문을 보내 보세요.
 
 브라우저는 Vercel의 Streamlit 서버와 WebSocket으로 연결됩니다. 함수 실행이 끝나면 연결도 끊기며, 다시 연결해도 같은 서버 인스턴스가 이어진다는 보장은 없습니다. 대화는 연결된 세션 동안 서버 메모리에 남습니다.
 
