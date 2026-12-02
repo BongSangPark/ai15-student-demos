@@ -10,9 +10,7 @@ from examples.sdk_chat import ChatError, get_reply
 
 
 st.title("Claude SDK 채팅")
-live = st.sidebar.checkbox("Claude API로 답변 받기")
-if live:
-    st.sidebar.caption("이전 문답과 새 질문을 Claude API에 보내며 비용이 들 수 있어요.")
+st.sidebar.caption("새 질문과 이전 문답을 Claude API에 보내요. API 비용이 들 수 있어요.")
 messages = st.session_state.setdefault("messages", [])
 
 for role, text in messages:
@@ -24,7 +22,7 @@ if question and question.strip():
     st.chat_message("user").text(question)
     try:
         # 콘솔에서 쓴 함수에 현재 질문과 이전 문답을 함께 넘겨요.
-        reply = get_reply(question, messages, live=live)
+        reply = get_reply(question, messages)
     except ChatError as error:
         st.error(str(error))
     else:

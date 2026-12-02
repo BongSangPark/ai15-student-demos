@@ -4,13 +4,11 @@ import json
 
 from anthropic import AnthropicError
 from langchain_core.exceptions import OutputParserException
-from langchain_core.messages import AIMessage
 from langchain_core.output_parsers import JsonOutputParser
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
-from langchain_core.runnables import RunnableLambda
 from langsmith import tracing_context
 
-from .sdk_chat import API_URL, MODEL, ChatError, read_api_key, sample_answer
+from .sdk_chat import API_URL, MODEL, ChatError, read_api_key
 
 
 prompt = ChatPromptTemplate.from_messages([
@@ -34,7 +32,6 @@ def model_response(chain, question, history=None):
 
     with tracing_context(enabled=False):
         try:
-            # Claude 모델이면 API에 요청하고 샘플 모델이면 이 PC에서 답을 꺼내요.
             message = chain.invoke({"question": question, "history": history or []})
         except AnthropicError:
             raise ChatError("Claude 응답을 받지 못했어요. API 키와 연결 상태를 확인하세요.") from None
@@ -64,15 +61,6 @@ def answer(model, question, history=None):
     """같은 모델 응답에서 JSON 원문과 파싱한 dict를 돌려줘요."""
     raw_json = model_response(prompt | model, question, history)
     return raw_json, parse_answer(raw_json, JsonOutputParser())
-
-
-def sample_reply(prompt_value):
-    question = prompt_value.to_messages()[-1].text
-    result = sample_answer(question)
-    return AIMessage(content=json.dumps(result, ensure_ascii=False, indent=2))
-
-
-sample_model = RunnableLambda(sample_reply)
 
 
 def live_model(model=MODEL):

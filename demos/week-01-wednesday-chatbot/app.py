@@ -2,21 +2,16 @@
 
 import streamlit as st
 
-from examples.chat_chain import answer, live_model, sample_model
-from examples.sdk_chat import SAMPLE_ANSWERS, ChatError
+from examples.chat_chain import answer, live_model
+from examples.sdk_chat import ChatError
 
 
 st.set_page_config(page_title="가상환경 챗봇")
 st.title("가상환경 챗봇")
 
 with st.sidebar:
-    mode = st.radio("답변 모드", ["샘플", "Claude API"])
-    st.markdown("**실습 질문**")
-    for question in SAMPLE_ANSWERS:
-        st.write(question)
-    st.caption("채팅 기록은 이 탭에 저장해요. 이전 문답과 새 질문을 답변 함수에 함께 넘겨요.")
-    if mode == "Claude API":
-        st.warning("질문을 보내면 이전 문답도 Claude API에 전송해요. API 비용이 들 수 있어요.")
+    st.caption("채팅 기록은 이 탭에 저장해요.")
+    st.warning("새 질문과 이전 문답을 Claude API에 보내요. API 비용이 들 수 있어요.")
 
 # 같은 세션의 문답을 서버에서 꺼내 화면에 다시 그려요.
 messages = st.session_state.setdefault("messages", [])
@@ -31,7 +26,7 @@ if question is not None:
     else:
         st.chat_message("user").text(question)
         try:
-            model = live_model() if mode == "Claude API" else sample_model
+            model = live_model()
             # 새 질문과 이전 문답을 함께 보내요.
             _, result = answer(model, question, messages)
         except ChatError as error:

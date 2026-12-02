@@ -1,7 +1,7 @@
 # 수요일 챗봇 실습
 
-이 폴더의 `app.py`가 수요일 최종 실습 앱입니다. `examples/`의 Claude SDK, LangChain, Streamlit 폴더에 01–09번 예제가 있습니다. 공용 모듈은 `examples/` 바로 아래에 있습니다. 수업에서는 05번에서 JSON 응답을 읽고 07번에서 채팅 기록을 만든 뒤 최종 앱을 읽습니다.
+최종 Streamlit 앱은 `app.py`입니다. 콘솔에서 Claude SDK로 모델에 요청하고, LangChain의 `prompt | model`과 JSON 파서를 익힌 뒤 공용 모듈을 화면에 연결합니다. 03-1은 입력한 글을 보여 주고 07은 입력 기록을 세션에 저장합니다.
 
-실습 환경이나 VS Code 실행 메뉴를 설정해 달라는 요청, 샘플 실행 요청, `No module named 'langchain_anthropic'` 오류가 들어오면 [setup-wednesday-chatbot-env 스킬](.claude/skills/setup-wednesday-chatbot-env/SKILL.md)을 읽고 진행합니다. 학생이 따라 할 명령은 [README](README.md)와 [VS Code 안내](VSCODE.md)에 있습니다.
+실습 환경이나 VS Code 실행을 도와 달라고 하면 [환경 설정 스킬](.claude/skills/setup-wednesday-chatbot-env/SKILL.md), [README](README.md), [VS Code 안내](VSCODE.md)를 사용합니다. 패키지 설치와 로컬 실행은 실습 폴더의 Python 3.11 `.venv`로 합니다. 키가 필요하면 실습 폴더의 `.env`부터 설정하도록 안내합니다. API 호출 없이 확인할 때는 06·07의 화면이나 모의 응답을 쓰는 자동 테스트를 사용합니다.
 
-패키지 설치와 앱 실행은 이 폴더의 Python 3.11 `.venv`로 합니다. 기본 검증은 `python examples/02_langchain/04_langchain_console.py --sample`로 진행합니다. 05번이나 앱을 요청받으면 `python examples/02_langchain/05_langchain_output_parser.py --sample` 또는 `python -m streamlit run app.py`의 샘플 모드를 사용합니다. 콘솔 01–05번은 기본으로 Claude API를 호출합니다. 키 생성·저장과 실제 호출에는 별도 요청이 필요합니다. 기존 `ANTHROPIC_API_KEY` 값은 출력하지 않습니다.
+실행 코드는 `ANTHROPIC_API_KEY`를 서버 환경 변수 또는 로컬 `.env`에서 읽습니다. 키를 채팅·콘솔·Git에 복사하거나 출력하지 않습니다. 배포는 GitHub에 커밋하고 푸시한 뒤 진행합니다. [Vercel 환경 변수 안내](docs/04-vibe-coding-deploy.md#vercel에-환경-변수-등록하기)

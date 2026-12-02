@@ -1,19 +1,19 @@
-"""질문과 샘플 답을 채팅 기록에 저장해요."""
+"""입력한 메시지를 채팅 기록에 남겨요."""
 
 import streamlit as st
 
 
-st.title("샘플 채팅")
-# 입력으로 코드가 다시 실행돼도 같은 탭의 문답을 꺼내요.
+st.title("채팅 기록 연습")
+st.caption("보낸 메시지를 이 탭에 차례로 남겨요.")
+# 코드를 다시 실행해도 이 탭에서 보낸 메시지를 꺼내요.
 messages = st.session_state.setdefault("messages", [])
 
 for role, text in messages:
-    st.chat_message(role).text(text)
+    if role == "user":
+        st.chat_message("user").text(text)
 
-question = st.chat_input("질문을 입력하세요")
-if question and question.strip():
-    question = question.strip()
-    reply = "프로젝트마다 쓸 패키지를 따로 설치하려고 가상환경을 만들어요."
-    st.chat_message("user").text(question)
-    st.chat_message("assistant").text(reply)
-    messages.extend([("user", question), ("assistant", reply)])
+message = st.chat_input("메시지를 입력하세요")
+if message and message.strip():
+    message = message.strip()
+    st.chat_message("user").text(message)
+    messages.append(("user", message))

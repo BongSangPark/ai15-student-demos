@@ -7,26 +7,23 @@ from pprint import pprint
 from langchain_core.output_parsers import JsonOutputParser
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from examples.chat_chain import ChatError, live_model, model_response, parse_answer, prompt, sample_model
-
-
-question = "가상환경은 왜 만드나요?"
+from examples.chat_chain import live_model, model_response, parse_answer, prompt
+from examples.sdk_chat import FIRST_QUESTION, ChatError
 
 
 def main():
-    if sys.argv[1:] not in ([], ["--sample"], ["--live"]):
-        sys.exit("사용법  python examples/02_langchain/05_langchain_output_parser.py [--sample | --live]")
+    if sys.argv[1:] not in ([], ["--live"]):
+        sys.exit("사용법  python examples/02_langchain/05_langchain_output_parser.py")
 
-    live = sys.argv[1:] != ["--sample"]
+    question = FIRST_QUESTION
     try:
-        model = live_model() if live else sample_model
+        model = live_model()
         raw_json = model_response(prompt | model, question)
         # 이미 받은 JSON 원문을 파서로 읽어 dict로 만들어요.
         result = parse_answer(raw_json, JsonOutputParser())
     except ChatError as error:
         sys.exit(str(error))
 
-    print("답변 모드  Claude API" if live else "답변 모드  샘플")
     print(question)
     print("\n모델이 보낸 JSON 원문")
     print(raw_json)

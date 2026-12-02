@@ -7,9 +7,10 @@ from unittest.mock import patch
 import httpx2
 from langchain_core.messages import AIMessage
 from langchain_core.runnables import RunnableLambda
+from streamlit.testing.v1 import AppTest
 
 from examples.chat_chain import ChatError, answer, live_model
-from examples.sdk_chat import read_api_key
+from examples.sdk_chat import get_reply, read_api_key
 
 
 class AnswerTest(unittest.TestCase):
@@ -103,3 +104,30 @@ class AnswerTest(unittest.TestCase):
             self.assertRaisesRegex(ChatError, "ANTHROPIC_API_KEY"),
         ):
             live_model()
+
+    def test_sdk_call_requires_key(self):
+        with (
+            patch.dict(os.environ, {}, clear=True),
+            patch("examples.sdk_chat.dotenv_values", return_value={}),
+            patch.object(httpx2.Client, "send", side_effect=AssertionError("unexpected request")),
+            self.assertRaisesRegex(ChatError, "ANTHROPIC_API_KEY"),
+        ):
+            get_reply("질문")
+
+    def test_app_opens_without_key_and_reports_missing_key_on_send(self):
+        with (
+            patch.dict(os.environ, {"ANTHROPIC_API_KEY": ""}),
+            patch("examples.sdk_chat.dotenv_values", return_value={}),
+            patch.object(httpx2.Client, "send", side_effect=AssertionError("unexpected request")),
+        ):
+            app_path = Path(__file__).resolve().parents[1] / "app.py"
+            app = AppTest.from_file(str(app_path), default_timeout=20).run()
+            self.assertFalse(app.exception)
+            self.assertFalse(app.error)
+            app.chat_input[0].set_value("가상환경은 왜 만드나요?").run()
+
+        self.assertFalse(app.exception)
+        self.assertTrue(app.error)
+        self.assertIn("ANTHROPIC_API_KEY", app.error[0].value)
+        self.assertEqual([message.name for message in app.chat_message], ["user"])
+        self.assertEqual(app.session_state["messages"], [])

@@ -1,18 +1,11 @@
 # Streamlit으로 입력과 답변 보여 주기
 
-입문 예제는 `st.text_input()`으로 질문 하나를 받고 준비된 답을 `st.write()`로 보여 줘요. [03-1번 입력 예제](../examples/03_streamlit/03-1_before_refactor.py)
+03-1에서 `st.text_input()`에 글을 넣고 입력한 내용이 본문에 보이는지 확인하세요. 06에서는 제목, 사이드바, `st.columns()`가 각각 화면의 어디에 놓이는지 찾아보세요. [03-1 입력 예제](../examples/03_streamlit/03-1_before_refactor.py) · [06 레이아웃](../examples/03_streamlit/06_streamlit_layout.py)
 
-최종 챗봇은 `st.chat_input()`으로 질문을 받아 JSON의 `answer`를 말풍선에 표시하고 문답을 `st.session_state`에 저장해요. **샘플** 모드는 키 없이 실행할 수 있어요. [가상환경 챗봇](../app.py)
+07에서 같은 탭에 두 번 입력해 보세요. Streamlit은 입력할 때마다 코드를 처음부터 실행해요. `st.session_state`에 입력을 저장해 두면 이전 글을 꺼내 말풍선을 다시 그릴 수 있습니다. [07 채팅 입력과 기록](../examples/03_streamlit/07_streamlit_chat.py)
 
-음식 추천 앱에서 **추천 받기**를 누르면 실제 Claude API에 요청해요. 실행하기 전에 `.env`에 `ANTHROPIC_API_KEY`를 넣으세요. [오늘 뭐 먹지?](../app2.py)
+`.env`를 설정한 뒤 최종 앱을 열어 질문해 보세요. `st.chat_input()`으로 받은 질문과 대화 기록을 LangChain 모듈에 넘기고, Claude 응답에서 읽은 `answer`를 말풍선으로 보여 줍니다. 같은 탭에서 이어서 질문해 문답이 남는지 확인하세요. [최종 챗봇](../app.py)
 
-추천을 받은 뒤 **음식 종류**에서 **전체**, **한식**, **중식**, **일식**을 골라 보세요. 필터는 저장된 목록에만 적용돼요.
-**출력 결과 보기**를 누르면 필터를 적용하기 전 전체 추천 목록을 JSON으로 볼 수 있어요.
+음식 추천 앱에서 **추천 받기**를 누르면 Claude가 만든 목록이 나와요. **출력 결과 보기**로 JSON을 확인하세요. **음식 종류** 필터는 저장한 목록을 골라 보여 줍니다. [음식 추천 앱](../app2.py)
 
-실습 폴더에서 `.venv`의 Python으로 실행하세요. 다음 앱을 열기 전에 터미널에서 `Ctrl+C`로 서버를 멈추세요.
-
-```sh
-python -m streamlit run examples/03_streamlit/03-1_before_refactor.py
-python -m streamlit run app.py
-python -m streamlit run app2.py
-```
+`.venv`를 활성화한 터미널에서 `python -m streamlit run app.py`를 실행하세요. 다른 예제를 열 때는 `app.py` 자리에 파일 경로를 넣으면 됩니다. 다음 앱을 시작하기 전에 터미널에서 `Ctrl+C`로 서버를 멈추세요.
