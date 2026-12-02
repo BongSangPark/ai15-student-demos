@@ -13,6 +13,13 @@ VS Code에서 `demos/week-01-wednesday-chatbot` 폴더를 열고 아래 파일�
 
 03-1은 어떤 질문을 입력해도 준비된 가상환경 답변을 보여 줍니다. 이어서 **05번에서 JSON 응답 한 건을 읽고 07번에서 채팅 기록을 만든 뒤** `app.py`를 열어 보세요.
 
+## 주제별 실습 안내
+
+- [Claude SDK로 질문 보내기](docs/01-claude-sdk.md)
+- [LangChain에서 모델 앞뒤에 단계 붙이기](docs/02-langchain.md)
+- [Streamlit으로 입력과 답변 보여 주기](docs/03-streamlit.md)
+- [가상환경 챗봇 만들고 배포하기](docs/04-vibe-coding-deploy.md)
+
 ## Claude에게 환경 설정 맡기기
 
 저장소 루트나 `app.py`가 있는 `demos/week-01-wednesday-chatbot`을 VS Code에서 여세요. Claude Code 채팅에 `/setup-wednesday-chatbot-env`를 입력하거나 “수요일 챗봇 실습 환경과 VS Code Python 실행 메뉴를 설정하고, 04번을 API 키 없이 샘플로 실행해 줘”라고 요청하세요. Claude가 [환경 설정 스킬](.claude/skills/setup-wednesday-chatbot-env/SKILL.md)을 따라 진행합니다. 확장 설치, 화면에서 누를 메뉴, `.venv` 선택은 [VS Code에서 04번 예제 열기](VSCODE.md)를 보세요.
