@@ -1,6 +1,6 @@
 # 수요일 실습 · 가상환경 챗봇
 
-콘솔에서 모델 응답 한 건을 JSON 원문과 Python `dict`로 비교합니다. 이어서 같은 응답 함수를 Streamlit 채팅에 연결합니다. 학생 실습은 API 키 없이 진행합니다.
+Claude SDK 호출부터 Streamlit 채팅까지 번호 순서로 코드를 읽습니다. 수업에서는 **05번에서 JSON 응답 한 건을 읽고 07번에서 채팅 기록을 만든 뒤**, 루트의 `app.py`에서 두 흐름이 어떻게 만나는지 확인합니다. 모든 예제는 API 키 없이 샘플로 실행됩니다.
 
 ## Claude에게 환경 설정 맡기기
 
@@ -21,8 +21,8 @@ py -3.11 --version
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip check
-.\.venv\Scripts\python.exe -c "import sys, streamlit, langchain_core, langchain_openai, langsmith, openai, dotenv; print(sys.executable)"
-.\.venv\Scripts\python.exe console.py
+.\.venv\Scripts\python.exe -c "import sys, streamlit, langchain_core, langchain_anthropic, langsmith, anthropic, dotenv; print(sys.executable)"
+.\.venv\Scripts\python.exe examples/05_langchain_output_parser.py
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
@@ -33,8 +33,8 @@ py -3.11 --version
 py -3.11 -m venv .venv
 ./.venv/Scripts/python.exe -m pip install -r requirements.txt
 ./.venv/Scripts/python.exe -m pip check
-./.venv/Scripts/python.exe -X utf8 -c "import sys, streamlit, langchain_core, langchain_openai, langsmith, openai, dotenv; print(sys.executable)"
-./.venv/Scripts/python.exe -X utf8 console.py
+./.venv/Scripts/python.exe -X utf8 -c "import sys, streamlit, langchain_core, langchain_anthropic, langsmith, anthropic, dotenv; print(sys.executable)"
+./.venv/Scripts/python.exe -X utf8 examples/05_langchain_output_parser.py
 ./.venv/Scripts/python.exe -m streamlit run app.py
 ```
 
@@ -45,8 +45,8 @@ python3.11 --version
 python3.11 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m pip check
-.venv/bin/python -c "import sys, streamlit, langchain_core, langchain_openai, langsmith, openai, dotenv; print(sys.executable)"
-.venv/bin/python console.py
+.venv/bin/python -c "import sys, streamlit, langchain_core, langchain_anthropic, langsmith, anthropic, dotenv; print(sys.executable)"
+.venv/bin/python examples/05_langchain_output_parser.py
 .venv/bin/python -m streamlit run app.py
 ```
 
@@ -56,30 +56,47 @@ python3.11 -m venv .venv
 
 명령 팔레트(Windows `Ctrl+Shift+P`, Mac `Cmd+Shift+P`)에서 **Python: Select Interpreter**를 검색하세요. 이 폴더의 `.venv`를 고르세요. 목록에 없으면 **Enter interpreter path**에서 Windows는 `.venv\Scripts\python.exe`, Mac은 `.venv/bin/python`을 지정하세요. 이 설정은 VS Code의 Python 실행과 디버깅에 적용됩니다.
 
-`streamlit run app.py`만 입력하면 터미널이 컴퓨터에 따로 설치된 전역 Streamlit을 찾아 실행할 수 있습니다. 가상환경에 패키지가 있어도 전역 Python에서는 `No module named 'langchain_openai'`가 나올 수 있어요. 위 명령은 설치와 실행에 같은 `.venv` Python을 사용합니다.
+`streamlit run app.py`만 입력하면 터미널이 컴퓨터에 따로 설치된 전역 Streamlit을 찾아 실행할 수 있습니다. 가상환경에 패키지가 있어도 전역 Python에서는 `No module named 'langchain_anthropic'`가 나올 수 있어요. 위 명령은 설치와 실행에 같은 `.venv` Python을 사용합니다.
 
 ## 콘솔과 웹 채팅 확인하기
 
-콘솔은 “가상환경은 왜 만드나요?”에 대한 JSON 원문과 `JsonOutputParser`가 만든 `dict`를 차례로 보여 줍니다. `answer`는 설명이고 `example`은 명령이나 예시입니다.
+05번 콘솔은 “가상환경은 왜 만드나요?”라는 질문의 JSON 원문과 `JsonOutputParser`가 읽은 `dict`를 차례로 보여 줍니다. 마지막에는 `answer`의 설명과 `example`의 명령을 따로 출력합니다. JSON 형식은 모델에 요청할 때 정하고, 파서는 그 응답을 Python 값으로 읽습니다. 어떤 값을 어디에 보여 줄지는 Python 코드에서 고릅니다.
 
-Streamlit 사이드바에서 **답변 모드**가 **샘플**인지 확인하고 같은 브라우저 탭에 아래 두 질문을 차례로 입력하세요. 질문과 답변 말풍선이 네 개 보이면 성공입니다. 여기까지 API 키 없이 진행할 수 있습니다. 터미널에서 `Ctrl+C`를 누르면 앱이 종료됩니다.
+`app.py`를 실행한 뒤 사이드바에서 **답변 모드**가 **샘플**인지 확인하세요. 같은 브라우저 탭에 아래 두 질문을 차례로 입력하세요. 질문과 답변 말풍선이 네 개 보이면 성공입니다. 터미널에서 `Ctrl+C`를 누르면 앱이 종료됩니다.
 
 1. 가상환경은 왜 만드나요?
 2. 이 환경에 패키지는 어떻게 설치하나요?
 
 ## 코드 읽는 순서
 
-1. `console.py`에서 `answer(model, question)` 호출을 찾으세요. 반환값은 `(JSON 원문, 파싱한 dict)`입니다.
-2. `chat_chain.py`에서 `prompt | model`이 한 번 실행되는 줄을 보세요. 같은 응답의 문법을 확인한 뒤 `JsonOutputParser`에 넘깁니다. `answer`와 `example`이 빠졌거나 빈 문자열이면 필드 이름을 알려 줍니다. 모델을 바꾸려면 `answer`의 첫 인자에 다른 LangChain 채팅 모델을 넣으면 됩니다.
-3. `app.py`에서 본문과 `st.sidebar`를 찾으세요. `st.chat_input`으로 받은 질문을 같은 함수에 넘긴 뒤 `dict`의 `answer`를 `st.chat_message`로 보여 줍니다.
+아래 명령은 실습 폴더에서 실행합니다. `python` 대신 위에 나온 내 터미널의 `.venv` Python 경로를 쓰면 됩니다. 01–04번에서는 파일 위쪽의 `question`을 바꿔 실행해 보세요.
+
+| 순서 | 실행 명령 | 읽을 부분 |
+|---|---|---|
+| 01 | `python examples/01_sdk_basic.py` | 모델명, 시스템 지시, 질문을 Claude SDK에 넘기는 줄 |
+| 02 | `python examples/02_sdk_dotenv.py` | 이 실습 폴더의 `.env` 경로를 찾는 줄 |
+| 03 | `python examples/03_sdk_functions.py` | `examples/sdk_chat.py`에서 키를 읽고 답을 만드는 함수 |
+| 04 | `python examples/04_langchain_console.py` | `prompt \| model`로 연결한 뒤 원문을 출력하는 줄 |
+| **05** | `python examples/05_langchain_output_parser.py` | **같은 응답에서 JSON 원문, `dict`, 설명과 명령을 확인** |
+| 06 | `python -m streamlit run examples/06_streamlit_layout.py` | 본문, 사이드바, `st.columns`로 만든 두 열 |
+| **07** | `python -m streamlit run examples/07_streamlit_chat.py` | **입력, 말풍선, `st.session_state`에 저장하는 문답** |
+| 08 | `python -m streamlit run examples/08_streamlit_dotenv.py` | 화면의 질문을 `.env`와 Claude SDK에 연결 |
+| 09 | `python -m streamlit run examples/09_streamlit_sdk_chat.py` | 콘솔에서 쓴 `get_reply` 함수에 이전 문답을 전달 |
+| 완성본 | `python -m streamlit run app.py` | 07번 채팅에 05번의 응답 읽기를 붙이고 `answer`를 말풍선에 표시 |
+
+05번 콘솔과 최종 앱은 `examples/chat_chain.py`를 함께 씁니다. 이 파일에서 `prompt | model`은 모델에 한 번만 요청합니다. `JsonOutputParser`에 넘기기 전에 원문의 JSON 문법을 검사하고, 파서가 읽은 `answer`와 `example`이 비었거나 문자열이 아니면 어떤 필드에 문제가 있는지 알려 줍니다.
 
 Streamlit은 입력할 때마다 `app.py`를 위에서부터 다시 실행합니다. 같은 탭의 `st.session_state`에 성공한 질문과 답을 담아 두고 말풍선을 다시 그립니다. 답변 함수는 이전 문답과 지금 질문을 모델에 함께 넘깁니다. 샘플 모델은 현재 질문에 해당하는 예시를 골라 답합니다. 탭을 새로고침하면 새 세션에서 시작합니다.
 
 ## 강사용 실제 API 시연
 
-이 폴더의 `.env.example`을 `.env`로 복사해 `OPENAI_API_KEY=` 뒤에 본인 키를 넣으세요. 터미널에 설정한 `OPENAI_API_KEY`가 있으면 그 값을 먼저 씁니다.
+이 폴더의 `.env.example`을 `.env`로 복사해 `ANTHROPIC_API_KEY=` 뒤에 본인 키를 넣으세요. 터미널에 설정한 `ANTHROPIC_API_KEY`가 있으면 그 값을 먼저 씁니다. 01번만 터미널 환경 변수에서 키를 읽고, 02번부터는 실습 폴더의 `.env`도 읽습니다.
 
-위 운영체제별 콘솔 명령 끝에 `--live`를 붙이면 OpenAI에 한 번 요청합니다. Streamlit에서는 사이드바의 **답변 모드**에서 **OpenAI API**를 선택하고 질문을 보낼 때 요청합니다. 이전 문답도 함께 전송되며 비용이 들 수 있습니다. 기본 **샘플** 모드는 `.env`가 있어도 로컬 예시를 씁니다.
+`python examples/05_langchain_output_parser.py --live`는 Claude API에 한 번 요청합니다. 01–04번은 파일에서 `live = True`로 바꿔 시연하고, 08–09번은 사이드바의 **Claude API로 답변 받기**를 선택합니다. 최종 앱은 **답변 모드**에서 **Claude API**를 선택한 뒤 질문을 보낼 때 요청합니다. 09번과 최종 앱은 이전 문답도 함께 보내며 비용이 들 수 있습니다. 샘플 모드에서는 `.env`에 키가 있어도 저장된 예시를 씁니다.
+
+05번과 최종 앱은 Claude API에 `answer`와 `example`을 문자열로 달라고 요청합니다. [Claude API 구조화 출력 문서](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
+
+API 호출 없이 테스트하려면 `python -m unittest discover -s tests`를 실행하세요.
 
 ## VS Code에서 내 GitHub에 올리기
 
