@@ -2,46 +2,67 @@
 
 콘솔에서 모델 응답 한 건을 JSON 원문과 Python `dict`로 비교합니다. 이어서 같은 응답 함수를 Streamlit 채팅에 연결합니다. 학생 실습은 API 키 없이 진행합니다.
 
-## 가상환경 만들기
+## Claude에게 환경 설정 맡기기
 
-Python 3.11을 준비하고 VS Code에서 `demos/week-01-wednesday-chatbot` 폴더를 여세요. 아래 명령은 이 폴더의 터미널에서 실행합니다.
+VS Code나 Claude Code에서 `app.py`가 들어 있는 `demos/week-01-wednesday-chatbot` 폴더를 프로젝트로 여세요. Claude Code 채팅에 `/setup-wednesday-chatbot-env`를 입력하거나 “이 수요일 챗봇 폴더에 Python 3.11 가상환경을 만들고 샘플 앱까지 실행해 줘”라고 요청하세요. Claude가 내 PC에서 [환경 설정 스킬](.claude/skills/setup-wednesday-chatbot-env/SKILL.md)을 따라 설치와 확인을 진행합니다.
+
+## 직접 설치하고 실행하기
+
+VS Code에서 **터미널 → 새 터미널**을 열고 `app.py`와 `requirements.txt`가 있는 폴더인지 확인하세요. 아래에서 내 터미널에 맞는 명령을 한 줄씩 실행하세요. 첫 줄에 Python 3.11이 표시되어야 합니다. Windows에서 `py`가 없으면 `python --version`을 확인해 3.11일 때 첫 두 줄의 `py -3.11`을 `python`으로 바꿔 쓰세요. 3.11이 없다면 설치한 뒤 터미널을 다시 여세요.
+
+이 폴더에 이미 `.venv`가 있으면 아래에 적힌 가상환경 Python 경로에 `--version`을 붙여 확인하세요. 3.11이 표시되고 `.venv/pyvenv.cfg`에 `include-system-site-packages = false`가 있으면 `-m venv .venv` 줄을 건너뛰세요. 다른 버전이거나 실행이 안 되거나 컴퓨터 기본 Python의 패키지를 함께 읽는 가상환경은 그대로 두고 강사에게 알려 주세요.
+
+이 실습 앱을 예전에 실행해 둔 터미널이 있다면 그 터미널을 클릭하고 `Ctrl+C`를 눌러 입력 줄이 돌아오는지 확인하세요. 아래 목록의 마지막 명령으로 다시 켠 뒤 터미널에 새로 표시된 **Local URL**을 여세요.
 
 **Windows PowerShell**
 
 ```powershell
+py -3.11 --version
 py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -c "import sys, streamlit, langchain_core, langchain_openai, langsmith, openai, dotenv; print(sys.executable)"
+.\.venv\Scripts\python.exe console.py
+.\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-PowerShell에서 활성화 스크립트 실행을 막으면 아래 명령의 `python`을 `.\.venv\Scripts\python.exe`로 바꿔 실행하세요.
+**Windows Git Bash**
+
+```bash
+py -3.11 --version
+py -3.11 -m venv .venv
+./.venv/Scripts/python.exe -m pip install -r requirements.txt
+./.venv/Scripts/python.exe -m pip check
+./.venv/Scripts/python.exe -X utf8 -c "import sys, streamlit, langchain_core, langchain_openai, langsmith, openai, dotenv; print(sys.executable)"
+./.venv/Scripts/python.exe -X utf8 console.py
+./.venv/Scripts/python.exe -m streamlit run app.py
+```
 
 **Mac**
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+python3.11 --version
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip check
+.venv/bin/python -c "import sys, streamlit, langchain_core, langchain_openai, langsmith, openai, dotenv; print(sys.executable)"
+.venv/bin/python console.py
+.venv/bin/python -m streamlit run app.py
 ```
 
-**공통**
+`pip check`에서 `No broken requirements found.`가 나오고 `import` 확인 줄이 이 폴더의 `.venv` 안에 있는 Python 경로를 표시하면 설치를 마친 것입니다. `.venv`는 Git에 올리지 않고 각자 PC에서 만듭니다.
 
-```text
-python -c "import sys; print(sys.executable)"
-python -m pip --version
-python -m pip install -r requirements.txt
-```
+### VS Code에서 사용할 Python 고르기
 
-앞의 두 명령에 표시되는 경로에 `.venv`가 들어 있는지 확인하세요. 패키지를 설치한 뒤에는 샘플을 로컬에서 실행합니다.
+명령 팔레트(Windows `Ctrl+Shift+P`, Mac `Cmd+Shift+P`)에서 **Python: Select Interpreter**를 검색하세요. 이 폴더의 `.venv`를 고르세요. 목록에 없으면 **Enter interpreter path**에서 Windows는 `.venv\Scripts\python.exe`, Mac은 `.venv/bin/python`을 지정하세요. 이 설정은 VS Code의 Python 실행과 디버깅에 적용됩니다.
 
-## 콘솔과 웹 채팅 실행하기
+`streamlit run app.py`만 입력하면 터미널이 컴퓨터에 따로 설치된 전역 Streamlit을 찾아 실행할 수 있습니다. 가상환경에 패키지가 있어도 전역 Python에서는 `No module named 'langchain_openai'`가 나올 수 있어요. 위 명령은 설치와 실행에 같은 `.venv` Python을 사용합니다.
 
-```text
-python console.py
-python -m streamlit run app.py
-```
+## 콘솔과 웹 채팅 확인하기
 
 콘솔은 “가상환경은 왜 만드나요?”에 대한 JSON 원문과 `JsonOutputParser`가 만든 `dict`를 차례로 보여 줍니다. `answer`는 설명이고 `example`은 명령이나 예시입니다.
 
-Streamlit을 열고 같은 브라우저 탭에서 아래 두 질문을 차례로 입력하세요. 질문과 답변 말풍선이 네 개 보이면 성공입니다. 터미널에서 `Ctrl+C`를 누르면 앱이 종료됩니다.
+Streamlit 사이드바에서 **답변 모드**가 **샘플**인지 확인하고 같은 브라우저 탭에 아래 두 질문을 차례로 입력하세요. 질문과 답변 말풍선이 네 개 보이면 성공입니다. 여기까지 API 키 없이 진행할 수 있습니다. 터미널에서 `Ctrl+C`를 누르면 앱이 종료됩니다.
 
 1. 가상환경은 왜 만드나요?
 2. 이 환경에 패키지는 어떻게 설치하나요?
@@ -58,7 +79,7 @@ Streamlit은 입력할 때마다 `app.py`를 위에서부터 다시 실행합니
 
 이 폴더의 `.env.example`을 `.env`로 복사해 `OPENAI_API_KEY=` 뒤에 본인 키를 넣으세요. 터미널에 설정한 `OPENAI_API_KEY`가 있으면 그 값을 먼저 씁니다.
 
-콘솔에서 `python console.py --live`를 실행하면 OpenAI에 한 번 요청합니다. Streamlit에서는 사이드바의 **답변 모드**에서 **OpenAI API**를 선택하고 질문을 보낼 때 요청합니다. 이전 문답도 함께 전송되며 비용이 들 수 있습니다. 기본 **샘플** 모드는 `.env`가 있어도 로컬 예시를 씁니다.
+위 운영체제별 콘솔 명령 끝에 `--live`를 붙이면 OpenAI에 한 번 요청합니다. Streamlit에서는 사이드바의 **답변 모드**에서 **OpenAI API**를 선택하고 질문을 보낼 때 요청합니다. 이전 문답도 함께 전송되며 비용이 들 수 있습니다. 기본 **샘플** 모드는 `.env`가 있어도 로컬 예시를 씁니다.
 
 ## VS Code에서 내 GitHub에 올리기
 
