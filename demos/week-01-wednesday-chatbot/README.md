@@ -86,7 +86,7 @@ python3.11 -m venv .venv
 
 05번 콘솔과 최종 앱은 `examples/chat_chain.py`를 함께 씁니다. 이 파일에서 `prompt | model`은 모델에 한 번만 요청합니다. `JsonOutputParser`에 넘기기 전에 원문의 JSON 문법을 검사하고, 파서가 읽은 `answer`와 `example`이 비었거나 문자열이 아니면 어떤 필드에 문제가 있는지 알려 줍니다.
 
-Streamlit은 입력할 때마다 `app.py`를 위에서부터 다시 실행합니다. 같은 탭의 `st.session_state`에 성공한 질문과 답을 담아 두고 말풍선을 다시 그립니다. 답변 함수는 이전 문답과 지금 질문을 모델에 함께 넘깁니다. 샘플 모델은 현재 질문에 해당하는 예시를 골라 답합니다. 탭을 새로고침하면 새 세션에서 시작합니다.
+Streamlit은 입력할 때마다 `app.py`를 위에서부터 다시 실행합니다. 성공한 질문과 답은 서버의 `st.session_state`에 담아 두었다가 같은 세션에서 말풍선을 다시 그릴 때 씁니다. 답변 함수는 이전 문답과 지금 질문을 모델에 함께 넘깁니다. 샘플 모드는 현재 질문에 해당하는 예시를 골라 답합니다. 탭을 새로고침하면 새 세션에서 시작하며, 대화를 영구 저장하는 기능은 없습니다.
 
 ## 강사용 실제 API 시연
 
@@ -103,3 +103,15 @@ API 호출 없이 테스트하려면 `python -m unittest discover -s tests`를 �
 1. GitHub에서 학생용 저장소를 **Fork**한 뒤 VS Code의 **Git: Clone**으로 내 포크를 받으세요. 실습 파일을 수정한 뒤에는 포크 저장소의 루트를 VS Code로 열어 **소스 제어**를 확인하세요.
 2. 올릴 실습 파일만 파일 옆 `+` 버튼으로 스테이징하세요. `.env`와 `.venv/`는 Git에서 제외됩니다. `.env.example`을 올릴 때는 키 값이 비어 있는지 확인하세요.
 3. 변경 내용을 적고 **커밋**한 뒤 **푸시**하세요. GitHub에서 내 포크를 열어 새 커밋과 실습 폴더가 보이는지 확인하세요.
+
+## Vercel에서 Streamlit 챗봇 배포하기
+
+1. GitHub에 먼저 푸시한 뒤 Vercel에서 Git 저장소를 가져오세요. 예제의 배포 브랜치는 `main`, **Root Directory**는 `demos/week-01-wednesday-chatbot`입니다.
+2. Vercel은 기본 Python 3.12에서 `requirements.txt`의 패키지를 설치합니다. `pyproject.toml`이 진입점으로 지정한 `vercel_app.py`는 Streamlit의 실험적 ASGI 인터페이스인 `st.App`으로 기존 `app.py`를 실행합니다. 내 PC에서는 실습 폴더의 `.venv`로 `python -m streamlit run app.py`를 실행합니다.
+3. 이후 `main`에 푸시하면 Vercel이 해당 커밋을 빌드합니다. **Deployments**에서 **Ready**와 Git 커밋을 확인한 뒤 앱을 열고 **샘플** 모드로 위의 두 질문을 보내세요. 질문과 답변이 네 개 보이면 채팅이 연결된 것입니다.
+
+브라우저는 Vercel의 Streamlit 서버와 WebSocket으로 연결됩니다. 함수 실행이 끝나면 연결도 끊기며, 다시 연결해도 같은 서버 인스턴스가 이어진다는 보장은 없습니다. 대화는 연결된 세션 동안 서버 메모리에 남습니다.
+
+공개 실습은 API 키 없이 **샘플** 모드로 진행합니다. **Claude API** 모드에서는 Python 서버의 LangChain이 Claude를 호출합니다. 이 모드를 실제 배포에서 쓰려면 서버에 유효한 `ANTHROPIC_API_KEY`가 필요하고 호출 비용이 들 수 있습니다.
+
+[Streamlit `st.App`](https://docs.streamlit.io/1.57.0/develop/api-reference/server/st.app) · [Vercel Python Runtime](https://vercel.com/docs/functions/runtimes/python) · [Vercel WebSockets](https://vercel.com/docs/functions/websockets)
