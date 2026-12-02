@@ -27,30 +27,20 @@ Windows에서 `py`가 없다면 `python --version`에서 3.11인지 확인하고
 
 ## Claude API 키 연결하기
 
-실습 폴더에서 `.env.example`을 `.env`로 복사하고 키 이름 `ANTHROPIC_API_KEY` 옆에 본인 키를 입력하세요. 키가 아직 없으면 `.env` 설정을 마친 뒤 API 예제로 넘어가세요. 03-1과 06·07은 화면 배치와 입력을 익히는 예제입니다. 키를 채팅이나 콘솔에 복사하거나 출력하지 마세요. `.env`와 `.venv/`는 Git에서 제외합니다.
+실습 폴더에서 `.env.example`을 `.env`로 복사하고 키 이름 `ANTHROPIC_API_KEY` 옆에 본인 키를 입력하세요. 키가 아직 없으면 03-1과 06에서 입력과 화면 배치를 먼저 익히고, 키를 설정한 뒤 API 예제로 넘어가세요. 키를 채팅이나 콘솔에 복사하거나 출력하지 마세요. `.env`와 `.venv/`는 Git에서 제외합니다.
 
 ## 코드 읽는 순서
 
 | 순서 | 파일 | 찾아볼 코드 |
 |---|---|---|
-| 01–03 | [Claude SDK 예제](examples/01_claude_sdk/) | 모델 이름과 시스템 프롬프트, `.env`, 공용 `get_reply()` |
-| 04 | [체인 콘솔](examples/02_langchain/04_langchain_console.py) | `prompt \| model`을 만들고 `invoke()`로 호출 |
-| 05 | [JSON 읽기](examples/02_langchain/05_langchain_output_parser.py) | Claude 응답 한 건을 JSON 원문과 `dict`로 비교 |
-| 03-1·06·07 | [Streamlit 예제](examples/03_streamlit/) | 입력 표시, 사이드바와 열 배치, 같은 세션의 입력 기록 |
-| 08–09 | [Streamlit 예제](examples/03_streamlit/) | 화면 입력을 Claude SDK로 보내고 공용 함수에 대화 기록 전달 |
-| 완성본 | [app.py](app.py) | [공용 LangChain 모듈](examples/chat_chain.py)의 응답을 말풍선에 표시 |
+| Claude SDK | [01-1](examples/01_claude_sdk/01-1_before_refactor.py) → [01-2](examples/01_claude_sdk/01-2_after_refactor.py) | `.env`와 직접 호출을 살펴보고, 같은 요청을 공용 `get_reply()`로 보냅니다. |
+| LangChain | [02-1](examples/02_langchain/02-1_before_refactor.py) → [02-2](examples/02_langchain/02-2_after_refactor.py) → [02-3](examples/02_langchain/02-3_rag_taste.py) | 프롬프트와 모델을 연결하고 JSON 원문과 `dict`를 비교합니다. 마지막에 질문과 함께 보낼 근거를 찾아봅니다. |
+| Streamlit | [03-1](examples/03_streamlit/03-1_before_refactor.py) → [06](examples/03_streamlit/06_streamlit_layout.py) → [03-2](examples/03_streamlit/03-2_after_refactor.py) | 입력과 화면 배치를 실습하고, 답변 모듈과 같은 탭의 대화 기록을 연결합니다. |
+| 완성본 | [가상환경 챗봇](app.py) · [음식 추천 앱](app2.py) | 답변을 말풍선으로 표시하거나 추천 목록을 표와 JSON으로 확인합니다. |
 
-먼저 02번에서 시스템 지시와 질문을 찾아보세요. 05번에서는 Claude가 보낸 JSON에서 `answer`와 `example`을 꺼냅니다. 이 구조를 참고해 앱의 목적에 맞는 시스템 프롬프트, 모델 이름과 `max_tokens`, 필요한 응답 형식을 정해 보세요.
+01-1에서 모델 이름과 질문을 찾아보세요. 02-2에서는 Claude가 보낸 JSON에서 `answer`와 `example`을 꺼냅니다. 이 구조를 참고해 내 앱의 시스템 프롬프트, 모델 이름과 `max_tokens`, 응답 형식을 정해 보세요.
 
 콘솔 예제는 VS Code의 **Run Python File**로 실행하세요. 웹 앱을 열 때는 `.venv`가 활성화된 터미널에서 `python -m streamlit run app.py`를 실행하세요. 활성화되지 않았다면 위 설치 명령에서 `-m pip install -r requirements.txt`를 `-m streamlit run app.py`로 바꿔 실행하면 됩니다. 터미널에 표시된 **Local URL**을 여세요. “가상환경은 왜 만드나요?”를 보내 Claude 답변을 확인한 뒤, 같은 탭에서 한 번 더 질문해 대화가 이어지는지 보세요.
-
-## 리팩토링 전후 비교
-
-| 입문 | 응용 | 비교할 부분 |
-|---|---|---|
-| [01-1](examples/01_claude_sdk/01-1_before_refactor.py) | [01-2](examples/01_claude_sdk/01-2_after_refactor.py) | SDK 호출을 `get_reply()`에 모아요. |
-| [02-1](examples/02_langchain/02-1_before_refactor.py) | [02-2](examples/02_langchain/02-2_after_refactor.py) | JSON 응답을 읽는 흐름을 `answer()`에 모아요. |
-| [03-1](examples/03_streamlit/03-1_before_refactor.py) | [03-2](examples/03_streamlit/03-2_after_refactor.py) | 입력을 보여 주는 화면에 모델 호출과 대화 기록을 붙여요. |
 
 [02-3 RAG 예제](examples/02_langchain/02-3_rag_taste.py)는 모델을 부르기 전에 관련 문장을 찾아 질문과 함께 보냅니다. “주차 요금은 얼마인가요?”처럼 자료에 없는 질문을 넣으면 근거가 없다는 안내가 나옵니다.
 

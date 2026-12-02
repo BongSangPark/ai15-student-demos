@@ -2,9 +2,9 @@
 
 [README의 API 키 설정](../README.md#claude-api-키-연결하기)을 먼저 마치세요. Claude SDK는 Python에서 Claude API에 질문을 보내는 도구예요. `client.messages.create()`의 `model`에 모델 이름, `system`에 답변 지시, `messages`에 사용자 질문을 넘깁니다. `max_tokens`는 모델이 생성할 출력의 상한이에요. [Claude Messages API](https://platform.claude.com/docs/en/api/messages/create)
 
-01번은 터미널 환경 변수에서 키를 읽고, 02번은 실습 폴더의 `.env`에서 읽어요. 02번을 실행해 질문과 Claude 답변을 확인하세요. 질문을 바꿔 한 번 더 보내 보세요. [01번 기본 호출](../examples/01_claude_sdk/01_sdk_basic.py) · [02번 .env 사용](../examples/01_claude_sdk/02_sdk_dotenv.py)
+01-1에서 `load_dotenv()`가 실습 폴더의 `.env`를 읽어요. 이어서 코드에 적은 질문을 SDK로 보내고 Claude가 답한 글을 출력합니다. `question`을 바꿔 한 번 더 보내 보세요. [01-1 직접 호출](../examples/01_claude_sdk/01-1_before_refactor.py)
 
-03번은 질문을 공용 `get_reply()`에 넘겨요. 나중에 화면에서 같은 함수를 쓰면 키를 읽고 요청하는 코드를 한 곳에서 관리할 수 있습니다. [03번 함수 호출](../examples/01_claude_sdk/03_sdk_functions.py) · [공용 함수](../examples/sdk_chat.py)
+01-2는 질문을 공용 `get_reply()`에 넘겨요. 공용 함수는 터미널 환경 변수에서 키를 먼저 찾고, 비어 있으면 실습 폴더의 `.env`를 읽습니다. 화면에서도 같은 함수를 써서 키 읽기와 요청 코드를 한 곳에 둘 수 있어요. [01-2 함수 호출](../examples/01_claude_sdk/01-2_after_refactor.py) · [공용 함수](../examples/sdk_chat.py)
 
 ## 대표 LLM API 세 가지
 

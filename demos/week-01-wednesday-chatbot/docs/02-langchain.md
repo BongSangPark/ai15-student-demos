@@ -2,9 +2,9 @@
 
 ## 질문을 모델에 보내고 응답 읽기
 
-04번은 `prompt | model`로 질문 형식과 모델을 연결하고 `chain.invoke()`에서 Claude에 요청해요. 02-1번에서는 모델 뒤에 `JsonOutputParser()`를 붙여 JSON에서 `answer`를 꺼냅니다. [04번 콘솔](../examples/02_langchain/04_langchain_console.py) · [02-1번 입문 예제](../examples/02_langchain/02-1_before_refactor.py)
+02-1에서 `prompt | model | JsonOutputParser()`로 프롬프트, 모델, 파서를 차례로 연결해요. `chain.invoke()`로 Claude에 요청하면 파서가 읽은 JSON에서 `answer`를 꺼낼 수 있습니다. [02-1 입문 예제](../examples/02_langchain/02-1_before_refactor.py)
 
-`.env` 설정을 마치고 05번을 실행하세요. Claude 응답 한 건이 JSON 원문과 Python `dict`로 어떻게 보이는지 비교해요. 모델에는 `answer`와 `example`이 들어 있는 JSON을 요청합니다. 파서가 읽은 값 중 `answer`는 설명, `example`은 명령이나 예시로 씁니다. [05번 JSON 파서](../examples/02_langchain/05_langchain_output_parser.py) · [공용 체인](../examples/chat_chain.py)
+`.env` 설정을 마치고 02-2를 실행하세요. 공용 `answer()`가 Claude 응답 한 건의 JSON 원문과 Python `dict`를 함께 돌려줍니다. 터미널에서 원문과 `dict`를 비교하고, `answer`는 설명으로, `example`은 명령이나 예시로 따로 표시되는 걸 확인하세요. [02-2 JSON 비교](../examples/02_langchain/02-2_after_refactor.py) · [공용 체인](../examples/chat_chain.py)
 
 ## 내 LLM 모듈 만들기
 
