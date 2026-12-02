@@ -1,6 +1,17 @@
 # 수요일 실습 · 가상환경 챗봇
 
-Claude SDK 호출부터 Streamlit 채팅까지 번호 순서로 코드를 읽습니다. 수업에서는 **05번에서 JSON 응답 한 건을 읽고 07번에서 채팅 기록을 만든 뒤**, 루트의 `app.py`에서 두 흐름이 어떻게 만나는지 확인합니다. 콘솔 01–05번은 기본 실행 시 Claude에 요청합니다. API 키 없이 실습할 때는 03–05번에 `--sample`을 붙이고, Streamlit은 기본 화면에서 시작하세요.
+VS Code에서 `demos/week-01-wednesday-chatbot` 폴더를 열고 아래 파일을 순서대로 읽으세요. 콘솔 예제는 기본으로 Claude에 요청합니다. 키가 없다면 코드를 읽고 03-1부터 실행하세요.
+
+| 순서 | 기술과 하는 일 | AI에게 맡길 때 쓸 한 줄 |
+|---|---|---|
+| 1 | **Claude SDK**로 질문을 직접 보내고 답을 받아요. [01-1](examples/01_claude_sdk/01-1_before_refactor.py) | Claude SDK로 이 질문을 한 번 보내고 답변을 터미널에 출력해 줘. |
+| 2 | **LangChain**으로 질문, 모델, 응답 읽기를 연결해요. [02-1](examples/02_langchain/02-1_before_refactor.py) | Claude가 JSON으로 답하게 하고 LangChain에서 `answer`만 꺼내 출력해 줘. |
+| 3 | **Streamlit**으로 Python 코드에 입력창과 답변을 붙여요. [03-1](examples/03_streamlit/03-1_before_refactor.py) | Streamlit으로 질문 입력칸 하나와 키 없이 볼 샘플 답변을 만들어 줘. |
+| 더 보기 | **RAG**로 질문과 관련된 문장을 먼저 찾아 Claude에 함께 보내요. [02-3](examples/02_langchain/02-3_rag_taste.py) | 파일 안의 문장에서 질문과 같은 단어를 찾아 근거로 보내고, 근거가 없으면 멈춰 줘. |
+
+02-1의 `JsonOutputParser`는 모델 뒤에서 JSON을 읽습니다. 02-3은 모델 앞에서 도서관 같은 키워드로 문장을 찾아요. 찾은 문장을 터미널에 먼저 표시하고 그 문장과 질문을 프롬프트에 넣습니다. 질문을 “주차 요금은 얼마인가요?”로 바꾸면 근거가 없다는 안내가 나오고 모델 호출을 건너뜁니다.
+
+03-1은 어떤 질문을 입력해도 준비된 가상환경 답변을 보여 줍니다. 이어서 **05번에서 JSON 응답 한 건을 읽고 07번에서 채팅 기록을 만든 뒤** `app.py`를 열어 보세요.
 
 ## Claude에게 환경 설정 맡기기
 
@@ -90,30 +101,33 @@ Streamlit은 입력할 때마다 `app.py`를 위에서부터 다시 실행합니
 
 ## 리팩토링 전후 비교
 
-각 폴더에서 `before_refactor`를 먼저 열고 `after_refactor`와 비교하세요. 바깥에서 보이는 결과는 같아요. 코드에서 요청을 보내고 응답을 읽는 줄이 어디로 옮겨 갔는지 찾아보세요.
+각 폴더의 `before_refactor`에서 처음부터 한 번 읽고 `after_refactor`에서 공용 함수를 찾아보세요. 응용 예제에는 샘플 모드, 응답 필드, 대화 기록 등 새로운 기능도 들어 있습니다.
 
 | 폴더 | 리팩토링 전 | 리팩토링 후 | 비교할 부분 |
 |---|---|---|---|
-| `01_claude_sdk` | [01-1_before_refactor.py](examples/01_claude_sdk/01-1_before_refactor.py) | [01-2_after_refactor.py](examples/01_claude_sdk/01-2_after_refactor.py) | 키 읽기, SDK 요청, 답변 글자 꺼내기를 `sdk_chat.py`의 `get_reply()`에 맡겨요. |
-| `02_langchain` | [02-1_before_refactor.py](examples/02_langchain/02-1_before_refactor.py) | [02-2_after_refactor.py](examples/02_langchain/02-2_after_refactor.py) | 모델 호출과 JSON 읽기를 `chat_chain.py`의 `answer()`에 맡기고, 콘솔은 원문과 `dict`를 출력해요. |
-| `03_streamlit` | [03-1_before_refactor.py](examples/03_streamlit/03-1_before_refactor.py) | [03-2_after_refactor.py](examples/03_streamlit/03-2_after_refactor.py) | 콘솔에서 쓴 `answer()`에 이전 문답도 넘겨요. Streamlit은 말풍선을 그리고 문답을 기록해요. |
+| `01_claude_sdk` | [01-1_before_refactor.py](examples/01_claude_sdk/01-1_before_refactor.py) | [01-2_after_refactor.py](examples/01_claude_sdk/01-2_after_refactor.py) | 직접 SDK를 호출해 답을 출력해요. 응용은 `get_reply()`를 쓰고 `--sample`로도 실행해요. |
+| `02_langchain` | [02-1_before_refactor.py](examples/02_langchain/02-1_before_refactor.py) | [02-2_after_refactor.py](examples/02_langchain/02-2_after_refactor.py) | 파서로 읽은 `answer`를 출력해요. 응용은 `answer()` 함수로 응답을 받아 원문, `dict`, 설명과 예시도 보여 줘요. |
+| `03_streamlit` | [03-1_before_refactor.py](examples/03_streamlit/03-1_before_refactor.py) | [03-2_after_refactor.py](examples/03_streamlit/03-2_after_refactor.py) | 입력칸 하나에서 샘플 답변을 봐요. 응용은 `answer()`를 연결하고 말풍선과 대화 기록을 추가해요. |
 
 실습 폴더에서 아래 명령을 한 줄씩 실행하세요. Windows Git Bash나 Mac에서는 첫 부분을 [설치 안내](#직접-설치하고-실행하기)의 가상환경 Python 경로로 바꿔 쓰세요.
 
 ```powershell
-.\.venv\Scripts\python.exe examples/01_claude_sdk/01-1_before_refactor.py --sample
+.\.venv\Scripts\python.exe examples/01_claude_sdk/01-1_before_refactor.py
 .\.venv\Scripts\python.exe examples/01_claude_sdk/01-2_after_refactor.py --sample
-.\.venv\Scripts\python.exe examples/02_langchain/02-1_before_refactor.py --sample
+.\.venv\Scripts\python.exe examples/02_langchain/02-1_before_refactor.py
 .\.venv\Scripts\python.exe examples/02_langchain/02-2_after_refactor.py --sample
+.\.venv\Scripts\python.exe examples/02_langchain/02-3_rag_taste.py
 .\.venv\Scripts\python.exe -m streamlit run examples/03_streamlit/03-1_before_refactor.py
 .\.venv\Scripts\python.exe -m streamlit run examples/03_streamlit/03-2_after_refactor.py
 ```
 
-콘솔 두 쌍은 `--sample`로 실행해 각 쌍의 출력이 같은지 확인하세요. Streamlit은 각 버전의 **샘플** 모드에서 위 실습 질문 두 개를 보내고 말풍선 네 개를 비교하세요. 첫 번째 서버를 끄려면 터미널에서 `Ctrl+C`를 누르세요. 실제 API를 시연하려면 콘솔에서 `--sample`을 빼거나 Streamlit의 **답변 모드**에서 **Claude API**를 고르세요.
+키 없이 실행할 때는 `--sample`이 적힌 두 명령과 Streamlit 명령을 사용하세요. 03-1에서는 가상환경 질문을 입력하고, 03-2에서는 **샘플** 모드로 두 번 질문해 말풍선을 확인하세요. 다음 예제를 실행하기 전에 서버를 켠 터미널에서 `Ctrl+C`를 누르세요.
 
-## 설명과 명령을 따로 보여 주는 앱
+## 음식 추천 목록에 필터 붙이기
 
-`app2.py`는 JSON의 `answer`를 설명으로, `example`을 복사할 수 있는 명령으로 보여 줍니다. **샘플** 모드에서 실습 질문을 고르고 **답변 받기**를 누르세요. **JSON 원문 보기**를 열면 화면의 값과 원문을 비교할 수 있습니다.
+`app2.py`에서 **추천 받기**를 누르면 Claude에 음식 추천을 요청합니다. 실습 폴더의 `.env`에 유효한 `ANTHROPIC_API_KEY`가 필요합니다. **출력 결과 보기**를 누르면 파서가 읽은 목록을 JSON으로 확인할 수 있어요. 한식·중식·일식 필터는 받아 둔 목록에서 음식을 고르며, 모델을 다시 호출하지 않습니다.
+
+> 음식 추천을 JSON 목록으로 받고, 받은 목록을 한식·중식·일식으로 골라 볼 수 있게 해 줘. 필터를 바꿀 때는 받은 답을 그대로 써 줘.
 
 ```powershell
 .\.venv\Scripts\python.exe -m streamlit run app2.py
@@ -121,7 +135,7 @@ Streamlit은 입력할 때마다 `app.py`를 위에서부터 다시 실행합니
 
 ## 강사용 실제 API 시연
 
-01번은 터미널 환경 변수 `ANTHROPIC_API_KEY`를 읽습니다. 02번을 실행하려면 이 실습 폴더에서 `.env.example`을 `.env`로 복사하고 `ANTHROPIC_API_KEY=` 뒤에 본인 키를 넣으세요. 01·02번은 실행하면 Claude에 한 번 요청합니다. 03번 이후 API 연동 예제는 터미널 환경 변수를 먼저 확인하고, 비어 있으면 같은 `.env`를 읽습니다.
+01번은 터미널 환경 변수 `ANTHROPIC_API_KEY`를 읽습니다. 02번과 새 입문 콘솔 예제는 실습 폴더의 `.env`도 읽습니다. 아직 파일이 없다면 `.env.example`을 `.env`로 복사하고 `ANTHROPIC_API_KEY=` 뒤에 본인 키를 넣으세요. 실제 API를 사용하는 콘솔 예제는 Claude에 한 번 요청합니다. 02-3은 검색 결과가 있을 때 요청합니다.
 
 03–05번은 위 표에서 `--sample`을 빼면 Claude API에 한 번 요청합니다. 05번은 예전 명령의 `--live`를 붙여도 같은 방식으로 실행합니다. 03–05번은 답변과 함께 첫 줄에 **Claude API** 또는 **샘플**을 표시합니다.
 
