@@ -14,9 +14,9 @@ if not os.getenv("OPENAI_API_KEY"):
 client = OpenAI()  # 키는 OPENAI_API_KEY에서 자동으로 가져옵니다.
 response = client.responses.create(
     model="gpt-4.1-mini",
-    instructions="초보자도 이해할 수 있도록 한국어로 한 문장만 답해 줘.",
-    input="Python 가상환경이 뭐예요?",
-    max_output_tokens=16,  # 답변 길이(토큰) 상한입니다. 너무 짧으면 답이 중간에 끊깁니다.
+    instructions="초보자도 이해할 수 있도록 한국어로 한 문장만 답해 줘.",  # 시스템 프롬프트
+    input="Python 가상환경이 뭐예요?",  # 유저 프롬프트
+    max_output_tokens=100,  # 답변 길이(토큰) 상한입니다. 너무 짧으면 답이 중간에 끊깁니다.
 )
 # 이 글자가 웹 화면(프론트)에서는 채팅 말풍선으로 보일 뿐입니다.
 print(response.output_text)
