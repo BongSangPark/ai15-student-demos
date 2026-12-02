@@ -1,11 +1,17 @@
 # AI 심화캠프 15기 실습 코드
 
-토요일에 만드는 다중 LLM 챗봇의 실습 코드입니다.
-
-터미널에서 아래 명령을 실행해 실습 코드를 내려받습니다.
+수요일 가상환경 챗봇과 토요일 다중 LLM 챗봇을 실습합니다.
 
 ```bash
 git clone https://github.com/DevYeop/ai15-student-demos.git
 ```
 
-VS Code에서 내려받은 `ai15-student-demos` 안의 `demos/week-01-saturday-chatbot` 폴더를 엽니다. 설치와 실행 방법은 [실습 폴더의 README](demos/week-01-saturday-chatbot/README.md)에 있습니다. 설치가 막히면 Claude Code에서 `/setup-chatbot-env`를 실행합니다. 저장소 맨 위 폴더와 실습 폴더 어느 쪽에서 열어도 됩니다.
+## 수요일 가상환경 챗봇
+
+VS Code의 **파일 → 폴더 열기**에서 내려받은 `ai15-student-demos`를 여세요. Claude Code 채팅에 “수요일 챗봇 실습 환경과 VS Code Python 실행 메뉴를 설정하고, 04번을 API 키 없이 샘플로 실행해 줘”라고 요청하거나 `/setup-wednesday-chatbot-env`를 입력하세요. 저장소 루트와 `demos/week-01-wednesday-chatbot` 어느 쪽에서 열어도 됩니다.
+
+직접 진행하려면 [수요일 실습 README](demos/week-01-wednesday-chatbot/README.md)와 [VS Code에서 04번 예제 열기](demos/week-01-wednesday-chatbot/VSCODE.md)를 보세요.
+
+## 토요일 다중 LLM 챗봇
+
+VS Code에서 `demos/week-01-saturday-chatbot` 폴더를 여세요. 설치와 실행 방법은 [토요일 실습 README](demos/week-01-saturday-chatbot/README.md)에 있습니다. 설치가 막히면 Claude Code에서 `/setup-chatbot-env`를 실행하세요. 저장소 루트와 토요일 실습 폴더 어느 쪽에서 열어도 됩니다.

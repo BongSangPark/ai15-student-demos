@@ -4,7 +4,7 @@ Claude SDK 호출부터 Streamlit 채팅까지 번호 순서로 코드를 읽습
 
 ## Claude에게 환경 설정 맡기기
 
-VS Code나 Claude Code에서 `app.py`가 들어 있는 `demos/week-01-wednesday-chatbot` 폴더를 프로젝트로 여세요. Claude Code 채팅에 `/setup-wednesday-chatbot-env`를 입력하거나 “이 수요일 챗봇 폴더에 Python 3.11 가상환경을 만들고 샘플 앱까지 실행해 줘”라고 요청하세요. Claude가 내 PC에서 [환경 설정 스킬](.claude/skills/setup-wednesday-chatbot-env/SKILL.md)을 따라 설치와 확인을 진행합니다.
+저장소 루트나 `app.py`가 있는 `demos/week-01-wednesday-chatbot`을 VS Code에서 여세요. Claude Code 채팅에 `/setup-wednesday-chatbot-env`를 입력하거나 “수요일 챗봇 실습 환경과 VS Code Python 실행 메뉴를 설정하고, 04번을 API 키 없이 샘플로 실행해 줘”라고 요청하세요. Claude가 [환경 설정 스킬](.claude/skills/setup-wednesday-chatbot-env/SKILL.md)을 따라 진행합니다. 확장 설치, 화면에서 누를 메뉴, `.venv` 선택은 [VS Code에서 04번 예제 열기](VSCODE.md)를 보세요.
 
 ## 직접 설치하고 실행하기
 
@@ -54,7 +54,7 @@ python3.11 -m venv .venv
 
 ### VS Code에서 사용할 Python 고르기
 
-명령 팔레트(Windows `Ctrl+Shift+P`, Mac `Cmd+Shift+P`)에서 **Python: Select Interpreter**를 검색하세요. 이 폴더의 `.venv`를 고르세요. 목록에 없으면 **Enter interpreter path**에서 Windows는 `.venv\Scripts\python.exe`, Mac은 `.venv/bin/python`을 지정하세요. 이 설정은 VS Code의 Python 실행과 디버깅에 적용됩니다.
+[VS Code에서 실습 폴더를 열고 `.venv` 고르기](VSCODE.md#실습-폴더-열고-가상환경-고르기)를 따라 하세요. 04번 실행 메뉴는 위치만 확인하세요. 키 없이 04번을 실행할 때는 [터미널에서 `--sample`을 붙인 명령](VSCODE.md#api-키-없이-04번-실행하기)을 사용하세요.
 
 `streamlit run app.py`만 입력하면 터미널이 컴퓨터에 따로 설치된 전역 Streamlit을 찾아 실행할 수 있습니다. 가상환경에 패키지가 있어도 전역 Python에서는 `No module named 'langchain_anthropic'`가 나올 수 있어요. 위 명령은 설치와 실행에 같은 `.venv` Python을 사용합니다.
 
