@@ -1,12 +1,39 @@
+import json
+import os
 import unittest
+from unittest.mock import patch
 
+import httpx2
 from langchain_core.messages import AIMessage
 from langchain_core.runnables import RunnableLambda
 
-from chat_chain import ChatError, answer
+from chat_chain import ChatError, answer, live_model
 
 
 class AnswerTest(unittest.TestCase):
+    def test_live_request_uses_json_mode(self):
+        expected = {"answer": "설명", "example": "명령"}
+        raw_json = json.dumps(expected, ensure_ascii=False)
+        response = {
+            "model": "gpt-4.1-mini",
+            "choices": [{"message": {"role": "assistant", "content": raw_json}}],
+        }
+        with (
+            patch.dict(os.environ, {"OPENAI_API_KEY": "fake-key"}, clear=True),
+            patch.object(httpx2.Client, "send", autospec=True) as send,
+        ):
+            send.side_effect = lambda _, request, **kwargs: httpx2.Response(
+                200, json=response, request=request
+            )
+            raw, parsed = answer(live_model(), "가상환경은 왜 만드나요?")
+
+        send.assert_called_once()
+        request = send.call_args.args[1]
+        self.assertEqual(str(request.url), "https://api.openai.com/v1/chat/completions")
+        self.assertEqual(json.loads(request.content).get("response_format"), {"type": "json_object"})
+        self.assertEqual(raw, raw_json)
+        self.assertEqual(parsed, expected)
+
     def test_compares_one_model_response(self):
         raw_json = '{ "answer": "설명", "example": "명령" }'
         calls = []

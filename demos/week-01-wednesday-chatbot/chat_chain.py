@@ -97,4 +97,6 @@ def live_model():
         api_key = (settings.get("OPENAI_API_KEY") or "").strip()
     if not api_key:
         raise ChatError("API 키가 없어요. .env에 OPENAI_API_KEY를 넣거나 샘플 모드를 선택하세요.")
-    return ChatOpenAI(model="gpt-4.1-mini", api_key=api_key, max_retries=0, timeout=20)
+    return ChatOpenAI(model="gpt-4.1-mini", api_key=api_key, max_retries=0, timeout=20).bind(
+        response_format={"type": "json_object"}
+    )
